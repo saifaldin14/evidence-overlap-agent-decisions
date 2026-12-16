@@ -1,0 +1,6 @@
+Interface,Best,Resolve,Completion,Resolution,Gap,At best,At resolve
+"One call, overlap",36.0,4.0,36.0,4.0,32.0,10/10,10/10
+"One call, separate",36.0,36.0,36.0,36.0,0.0,10/10,10/10
+"Priced, adaptive",36.0,36.0,36.0,36.0,0.0,10/10,10/10
+"Priced, fixed plan",36.0,4.0,36.0,4.0,32.0,10/10,10/10
+Three checks,35.0,17.5,35.0,17.5,17.5,10/10,10/10

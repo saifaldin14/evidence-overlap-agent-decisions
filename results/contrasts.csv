@@ -1,0 +1,17 @@
+Domain,Model,Menu,Comparator,Wins,Losses
+Calendar,Granite,open,Direct,0,5
+Calendar,Granite,open,Fixed,0,0
+Calendar,Granite,limited,Direct,1,0
+Calendar,Granite,limited,Fixed,1,0
+Shopping,Granite,open,Direct,0,7
+Shopping,Granite,open,Fixed,0,0
+Shopping,Granite,limited,Direct,2,0
+Shopping,Granite,limited,Fixed,6,0
+Calendar,Qwen,open,Direct,3,0
+Calendar,Qwen,open,Fixed,1,0
+Calendar,Qwen,limited,Direct,0,0
+Calendar,Qwen,limited,Fixed,1,0
+Shopping,Qwen,open,Direct,12,1
+Shopping,Qwen,open,Fixed,7,1
+Shopping,Qwen,limited,Direct,1,0
+Shopping,Qwen,limited,Fixed,6,0

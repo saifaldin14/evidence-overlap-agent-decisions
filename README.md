@@ -1,0 +1,74 @@
+# Evidence overlap and agent decisions
+
+This repository contains the study code, recorded observations and computed results. It runs independently of any application, manuscript, LaTeX installation or paid inference service.
+
+An agent chooses which facts to inspect under a budget. A fixed decision rule completes a request only if the same action succeeds in every world still consistent with the observations. It refuses only when all actions fail in every remaining world. Otherwise it defers. The two rewards differ in the credit given to a justified refusal.
+
+## Check the results offline
+
+Use Python 3.13 (tested on 3.13.7). From the repository root:
+
+```sh
+python3.13 -m venv .venv
+.venv/bin/python -m pip install -r study/requirements.txt
+.venv/bin/python study/report.py
+.venv/bin/python -m unittest discover -s study -p 'test_adaptive.py'
+```
+
+After dependency installation, these commands need no network, benchmark download or model files. The report regenerates every published CSV in a temporary directory and checks the filenames and SHA-256 digests against [results](results/). To keep the regenerated CSVs, pass a new directory, e.g. `study/report.py rerun-tables`. To verify the tracked release files before running anything, use `shasum -a 256 -c SHA256SUMS` or `sha256sum -c SHA256SUMS`.
+
+## Re-execute the experiments
+
+```sh
+.venv/bin/python study/prepare.py
+.venv/bin/python study/reproduce.py --quick
+.venv/bin/python study/reproduce.py
+```
+
+Preparation uses `curl` to retrieve public fixtures and benchmark software, checking each against the [source manifest](study/sources.json). A directory of the same previously downloaded files may be passed as an argument. Read the source and license notices below before running the benchmark software. All state changes occur in disposable local calendars or carts.
+
+Choose either reproduction command. Both run tests, regenerate the one-query simulations, run local tools, audit the saved policies and model transitions, replay commitments and compare all CSVs. The full run also regenerates the adaptive census and tabular learning logs. `--quick` audits those archived logs instead. Neither command retrains a language model or requires GPU hardware. The retail pilot is reanalyzed from a Boolean projection of recorded decisions; its original conversations and database are not part of the reproduction.
+
+## Read the evidence
+
+| Question | Code and input | Results |
+| --- | --- | --- |
+| When do optimal queries disagree? | [Finite solver](study/frontier.py), [families](study/raw/worlds.jsonl), [truth-table checks](study/check.py) | [Paired effects](results/paired.csv), [sensitivity](results/sensitivity.csv) |
+| When can branching remove the loss? | [Adaptive solver](study/adaptive.py), [menu census](study/raw/adaptive/census.jsonl), [independent tree enumeration](study/test_adaptive.py) | [Census](results/census.csv), [priced reads](results/prices.csv) |
+| Do trained policies use the first answer? | [Interfaces](study/environments.py), [learning logs](study/raw/adaptive/), [policy checks](study/audit_adaptive.py) | [Random tasks](results/tabular.csv), [designed tasks](results/designed.csv), [language model](results/llm.csv), [diagnostics](results/llmdiag.csv) |
+| What happened on benchmark-derived requests? | [Calendar and cart rules](study/transfer.py), [recorded outcomes](study/raw/transfer.jsonl) | [All budgets](results/external.csv), [local inference](results/live.csv), [paired outcomes](results/transitions.csv) |
+
+The raw data use bit masks; bit `i` represents fact `i`. `P`, `R` and `D` mean completion, conclusive refusal and deferral. In the pilot only, `E` denotes an unresolved decision. `complete` optimizes completion; `resolve` optimizes completion plus weighted refusal. Gaps are completion minus resolution in percentage points unless a table specifies otherwise. CSV headers and a few formatted probabilities retain math notation. [Metrics](results/metrics.csv) contains the individual estimates, and `fig_*.csv` contains the plotting data.
+
+On the priced hub the best fixed plan lost 32 percentage points under the resolution reward. The optimal adaptive policy lost none. In fixed-order training the fine-tuned model still selected a fixed pair and lost 32 points. Matching the best answer-blind policies was a **post hoc** comparison. The two greedy objectives chose identical query sequences on all 895 adapted external tasks. These are controlled adaptations, not native benchmark scores.
+
+The [primary](study/design.json), [transfer](study/transfer-design.json) and [adaptive](study/adaptive-design.json) designs are local records, not public preregistrations. The [randomized-order follow-up](study/adaptive-exploratory.json), designed-task tabular run and fixed-sequence analysis are exploratory. Repeated seeds and menu conditions are not additional independent tasks.
+
+## Optional new model runs
+
+For the recorded 600-episode inference design, install Ollama (recorded version 0.40.16), run preparation above and use a new destination:
+
+```sh
+.venv/bin/python study/engine.py --download
+.venv/bin/python study/local_models.py rerun-live
+```
+
+The first command explicitly requests downloads of Qwen3 1.7B and Granite 3.3 2B. The runner checks the pinned manifests and weight hashes, uses a private loopback endpoint and sends only abstract options and observed checks. Model tags may change; do not substitute different weights for the recorded versions.
+
+For policy-gradient fine-tuning, use a **separate** Apple Silicon MLX environment. Place the files from the [pinned Qwen3-0.6B release](https://huggingface.co/Qwen/Qwen3-0.6B/tree/c1899de289a04d12100db370d81485cdf75e47ca) in `.local-models/hf/Qwen3-0.6B`. The original weight file SHA-256 is `f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b`.
+
+```sh
+python3.13 -m venv .mlx
+.mlx/bin/python -m pip install -r study/requirements-train.txt
+.mlx/bin/python -m mlx_lm convert --hf-path .local-models/hf/Qwen3-0.6B --mlx-path .local-models/mlx/Qwen3-0.6B-4bit -q --q-bits 4 --q-group-size 64
+.mlx/bin/python study/llm_train.py completion 1 rerun-training
+```
+
+Use `completion` or `resolution` with seeds 1, 2 and 3; `base` uses seed 1. Append `shuffle` for the separate randomized-order runs. The trainer verifies the converted weights. Hardware and backend changes can affect learning, decoding and timings. Checkpoints, upstream source archives and model weights are excluded. Raw records are preserved; do not run generators directly into `study/raw/`.
+
+## Data and dependency notices
+
+- [Natural Plan](https://github.com/google-deepmind/natural-plan/tree/ca76db336072ff8931db43bc1ca8d381038cf073), copyright 2024 DeepMind Technologies Limited. Data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), software under [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0). The study converts calendar intervals to candidate starts and eligibility bits and omits time preferences.
+- [DeepPlanning data](https://huggingface.co/datasets/Qwen/DeepPlanning/tree/213876cce679f993a476d01042e13d111c0e3648) and [Qwen-Agent tools](https://github.com/QwenLM/Qwen-Agent/tree/31a4d36d123688581a9e9744427272b33ce940e0/benchmark/deepplanning) under Apache 2.0. New paired requests and cart measurements replace the original shopping goals. No user dialogue or personal profile is distributed.
+- [Sierra Research's τ²-Bench](https://github.com/sierra-research/tau2-bench/tree/v0.1.0) under MIT supplied the exploratory retail and airline workload. The pilot projection contains masked decision measurements only.
+- [Qwen3 1.7B](https://ollama.com/library/qwen3:1.7b), [Granite 3.3 2B](https://ollama.com/library/granite3.3:2b) and Qwen3-0.6B have Apache 2.0 license metadata. The upstream licenses apply to their respective materials. No endorsement is implied.

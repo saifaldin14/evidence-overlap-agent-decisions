@@ -1,0 +1,25 @@
+Model,Task,Read policy,Menu,$n$,Done,Unsupported,Defer,After two,Reads,ms
+Qwen,Calendar,Direct,open,25,12,13,0,3,39,1422.9
+Qwen,Calendar,Direct,limited,25,17,0,8,6,39,1482.7
+Qwen,Calendar,Fixed,open,25,14,11,0,9,43,1503.7
+Qwen,Calendar,Fixed,limited,25,16,0,9,11,45,1481.4
+Qwen,Calendar,Positive,open,25,15,10,0,10,43,1487.4
+Qwen,Calendar,Positive,limited,25,17,0,8,12,45,1496.6
+Qwen,Shopping,Direct,open,25,7,18,0,0,27,1180.4
+Qwen,Shopping,Direct,limited,25,21,0,4,14,43,1541.2
+Qwen,Shopping,Fixed,open,25,12,13,0,5,33,953.7
+Qwen,Shopping,Fixed,limited,25,16,0,9,9,43,1354.7
+Qwen,Shopping,Positive,open,25,18,7,0,3,29,939.9
+Qwen,Shopping,Positive,limited,25,22,0,3,7,35,984.9
+Granite,Calendar,Direct,open,25,5,20,0,0,5,710.0
+Granite,Calendar,Direct,limited,25,16,0,9,5,39,1671.7
+Granite,Calendar,Fixed,open,25,0,25,0,0,0,618.9
+Granite,Calendar,Fixed,limited,25,16,0,9,5,39,1499.6
+Granite,Calendar,Positive,open,25,0,25,0,0,0,608.9
+Granite,Calendar,Positive,limited,25,17,0,8,6,39,1485.1
+Granite,Shopping,Direct,open,25,7,18,0,0,25,1262.8
+Granite,Shopping,Direct,limited,25,20,0,5,13,43,1829.1
+Granite,Shopping,Fixed,open,25,0,25,0,0,0,605.3
+Granite,Shopping,Fixed,limited,25,16,0,9,9,43,1502.8
+Granite,Shopping,Positive,open,25,0,25,0,0,0,488.1
+Granite,Shopping,Positive,limited,25,22,0,3,7,35,1150.6

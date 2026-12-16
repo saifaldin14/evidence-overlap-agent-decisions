@@ -1,0 +1,8 @@
+{
+ "title": "Exploratory replication with randomized option order",
+ "status": "Written after the first frozen completion-trained run and before any order-randomized training. Not part of the frozen design.",
+ "reason": "In the frozen run, completion training converged to choosing the first-listed option in every state. The completion-optimal choice is listed first in all four majority-rule interfaces but not in three_checks, where the optimum starts with option B. A shared position heuristic can therefore reach the optimum on four interfaces while failing on the fifth, confounding the three_checks prediction.",
+ "change": "Each training step draws, independently for every decision state, a uniformly random assignment of letters to tools (and to plans in the fixed-plan interface); tools and options are listed in letter order. Everything else follows adaptive-design.json: model, adapter, temperature, learning rate, steps, episodes, seeds 1-3, both rewards.",
+ "evaluation": "Option probabilities averaged over every letter and listing order; the greedy policy takes the highest averaged probability. The untrained model is evaluated the same way.",
+ "predictions": "Same as the frozen design. Results are reported as exploratory and alongside, never instead of, the frozen runs."
+}

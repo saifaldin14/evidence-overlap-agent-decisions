@@ -1,0 +1,4221 @@
+{
+ "curve": [
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.19875,
+     0.301875
+    ],
+    "one_call_separate": [
+     0.182812,
+     0.030469
+    ],
+    "priced_adaptive": [
+     0.211944,
+     0.205197
+    ],
+    "priced_fixed_plan": [
+     0.126061,
+     0.410908
+    ],
+    "three_checks": [
+     0.157767,
+     0.107724
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.2031,
+    "one_call_separate": 0.1719,
+    "priced_adaptive": 0.2812,
+    "priced_fixed_plan": 0.0469,
+    "three_checks": 0.1562
+   },
+   "seconds": 6.38,
+   "step": 0
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.115685,
+     0.426472
+    ],
+    "one_call_separate": [
+     0.078242,
+     0.01304
+    ],
+    "priced_adaptive": [
+     0.259949,
+     0.218982
+    ],
+    "priced_fixed_plan": [
+     0.109548,
+     0.435678
+    ],
+    "three_checks": [
+     0.166589,
+     0.173608
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.0938,
+    "one_call_separate": 0.0781,
+    "priced_adaptive": 0.25,
+    "priced_fixed_plan": 0.125,
+    "three_checks": 0.1719
+   },
+   "seconds": 6.25,
+   "step": 1
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.270958,
+     0.193563
+    ],
+    "one_call_separate": [
+     0.258694,
+     0.043116
+    ],
+    "priced_adaptive": [
+     0.159122,
+     0.360901
+    ],
+    "priced_fixed_plan": [
+     0.246152,
+     0.230772
+    ],
+    "three_checks": [
+     0.146754,
+     0.186523
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.2031,
+    "one_call_separate": 0.2031,
+    "priced_adaptive": 0.125,
+    "priced_fixed_plan": 0.3281,
+    "three_checks": 0.1875
+   },
+   "seconds": 5.78,
+   "step": 2
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.284315,
+     0.173528
+    ],
+    "one_call_separate": [
+     0.088231,
+     0.014705
+    ],
+    "priced_adaptive": [
+     0.248622,
+     0.198426
+    ],
+    "priced_fixed_plan": [
+     0.265851,
+     0.201223
+    ],
+    "three_checks": [
+     0.157487,
+     0.120512
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.3906,
+    "one_call_separate": 0.1406,
+    "priced_adaptive": 0.2656,
+    "priced_fixed_plan": 0.2031,
+    "three_checks": 0.1875
+   },
+   "seconds": 5.95,
+   "step": 3
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.29542,
+     0.15687
+    ],
+    "one_call_separate": [
+     0.077289,
+     0.012881
+    ],
+    "priced_adaptive": [
+     0.218539,
+     0.32214
+    ],
+    "priced_fixed_plan": [
+     0.283408,
+     0.174888
+    ],
+    "three_checks": [
+     0.158956,
+     0.066062
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.3438,
+    "one_call_separate": 0.0156,
+    "priced_adaptive": 0.2812,
+    "priced_fixed_plan": 0.2969,
+    "three_checks": 0.2031
+   },
+   "seconds": 6.52,
+   "step": 4
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.314486,
+     0.128271
+    ],
+    "one_call_separate": [
+     0.308797,
+     0.051466
+    ],
+    "priced_adaptive": [
+     0.152896,
+     0.380973
+    ],
+    "priced_fixed_plan": [
+     0.077107,
+     0.484339
+    ],
+    "three_checks": [
+     0.118944,
+     0.063517
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.3281,
+    "one_call_separate": 0.3125,
+    "priced_adaptive": 0.25,
+    "priced_fixed_plan": 0.0781,
+    "three_checks": 0.0781
+   },
+   "seconds": 6.86,
+   "step": 5
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.077107,
+     0.484339
+    ],
+    "one_call_separate": [
+     0.038409,
+     0.006401
+    ],
+    "priced_adaptive": [
+     0.115815,
+     0.424961
+    ],
+    "priced_fixed_plan": [
+     0.068422,
+     0.497366
+    ],
+    "three_checks": [
+     0.090998,
+     0.149926
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.0312,
+    "one_call_separate": 0.0156,
+    "priced_adaptive": 0.125,
+    "priced_fixed_plan": 0.0625,
+    "three_checks": 0.0625
+   },
+   "seconds": 6.42,
+   "step": 6
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.322377,
+     0.116435
+    ],
+    "one_call_separate": [
+     0.045332,
+     0.007555
+    ],
+    "priced_adaptive": [
+     0.223628,
+     0.212724
+    ],
+    "priced_fixed_plan": [
+     0.33034,
+     0.10449
+    ],
+    "three_checks": [
+     0.150595,
+     0.323412
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.3594,
+    "one_call_separate": 0.0781,
+    "priced_adaptive": 0.125,
+    "priced_fixed_plan": 0.4375,
+    "three_checks": 0.1562
+   },
+   "seconds": 6.42,
+   "step": 7
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.297802,
+     0.153297
+    ],
+    "one_call_separate": [
+     0.072653,
+     0.012109
+    ],
+    "priced_adaptive": [
+     0.165311,
+     0.335715
+    ],
+    "priced_fixed_plan": [
+     0.332768,
+     0.100848
+    ],
+    "three_checks": [
+     0.1534,
+     0.138801
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.2969,
+    "one_call_separate": 0.0469,
+    "priced_adaptive": 0.2656,
+    "priced_fixed_plan": 0.3125,
+    "three_checks": 0.1562
+   },
+   "seconds": 6.49,
+   "step": 8
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.13005,
+     0.404925
+    ],
+    "one_call_separate": [
+     0.26861,
+     0.044768
+    ],
+    "priced_adaptive": [
+     0.134766,
+     0.407089
+    ],
+    "priced_fixed_plan": [
+     0.067232,
+     0.499152
+    ],
+    "three_checks": [
+     0.132087,
+     0.195092
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.1406,
+    "one_call_separate": 0.2969,
+    "priced_adaptive": 0.0625,
+    "priced_fixed_plan": 0.0938,
+    "three_checks": 0.1406
+   },
+   "seconds": 6.58,
+   "step": 9
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.226017,
+     0.260975
+    ],
+    "one_call_separate": [
+     0.209269,
+     0.034878
+    ],
+    "priced_adaptive": [
+     0.17953,
+     0.323065
+    ],
+    "priced_fixed_plan": [
+     0.320793,
+     0.118811
+    ],
+    "three_checks": [
+     0.154904,
+     0.12888
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.2344,
+    "one_call_separate": 0.1719,
+    "priced_adaptive": 0.2656,
+    "priced_fixed_plan": 0.3125,
+    "three_checks": 0.125
+   },
+   "seconds": 6.07,
+   "step": 10
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.140496,
+     0.389256
+    ],
+    "one_call_separate": [
+     0.259828,
+     0.043305
+    ],
+    "priced_adaptive": [
+     0.223659,
+     0.253182
+    ],
+    "priced_fixed_plan": [
+     0.079207,
+     0.481189
+    ],
+    "three_checks": [
+     0.153453,
+     0.130446
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.1719,
+    "one_call_separate": 0.3281,
+    "priced_adaptive": 0.2656,
+    "priced_fixed_plan": 0.0781,
+    "three_checks": 0.1875
+   },
+   "seconds": 6.16,
+   "step": 11
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.125082,
+     0.412377
+    ],
+    "one_call_separate": [
+     0.089275,
+     0.014879
+    ],
+    "priced_adaptive": [
+     0.267817,
+     0.23204
+    ],
+    "priced_fixed_plan": [
+     0.070083,
+     0.494875
+    ],
+    "three_checks": [
+     0.146754,
+     0.190579
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.1406,
+    "one_call_separate": 0.125,
+    "priced_adaptive": 0.375,
+    "priced_fixed_plan": 0.0781,
+    "three_checks": 0.0781
+   },
+   "seconds": 6.5,
+   "step": 12
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.279708,
+     0.180438
+    ],
+    "one_call_separate": [
+     0.095717,
+     0.015953
+    ],
+    "priced_adaptive": [
+     0.149535,
+     0.361216
+    ],
+    "priced_fixed_plan": [
+     0.091285,
+     0.463072
+    ],
+    "three_checks": [
+     0.154499,
+     0.101522
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.2656,
+    "one_call_separate": 0.1094,
+    "priced_adaptive": 0.1094,
+    "priced_fixed_plan": 0.0781,
+    "three_checks": 0.125
+   },
+   "seconds": 6.24,
+   "step": 13
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.151566,
+     0.37265
+    ],
+    "one_call_separate": [
+     0.246942,
+     0.041157
+    ],
+    "priced_adaptive": [
+     0.12454,
+     0.422612
+    ],
+    "priced_fixed_plan": [
+     0.109548,
+     0.435678
+    ],
+    "three_checks": [
+     0.153887,
+     0.053547
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.1875,
+    "one_call_separate": 0.3125,
+    "priced_adaptive": 0.2344,
+    "priced_fixed_plan": 0.0625,
+    "three_checks": 0.1719
+   },
+   "seconds": 6.1,
+   "step": 14
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.195002,
+     0.307498
+    ],
+    "one_call_separate": [
+     0.202384,
+     0.033731
+    ],
+    "priced_adaptive": [
+     0.152768,
+     0.306562
+    ],
+    "priced_fixed_plan": [
+     0.109548,
+     0.435678
+    ],
+    "three_checks": [
+     0.173357,
+     0.024175
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.2188,
+    "one_call_separate": 0.2344,
+    "priced_adaptive": 0.125,
+    "priced_fixed_plan": 0.1562,
+    "three_checks": 0.25
+   },
+   "seconds": 6.14,
+   "step": 15
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.153848,
+     0.369228
+    ],
+    "one_call_separate": [
+     0.23703,
+     0.039505
+    ],
+    "priced_adaptive": [
+     0.137015,
+     0.366538
+    ],
+    "priced_fixed_plan": [
+     0.236828,
+     0.244758
+    ],
+    "three_checks": [
+     0.230192,
+     0.09608
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.1406,
+    "one_call_separate": 0.2188,
+    "priced_adaptive": 0.1562,
+    "priced_fixed_plan": 0.3438,
+    "three_checks": 0.2031
+   },
+   "seconds": 6.3,
+   "step": 16
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.120292,
+     0.419562
+    ],
+    "one_call_separate": [
+     0.274854,
+     0.045809
+    ],
+    "priced_adaptive": [
+     0.067488,
+     0.497729
+    ],
+    "priced_fixed_plan": [
+     0.195002,
+     0.307498
+    ],
+    "three_checks": [
+     0.161118,
+     0.03051
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.125,
+    "one_call_separate": 0.25,
+    "priced_adaptive": 0.0469,
+    "priced_fixed_plan": 0.2344,
+    "three_checks": 0.1094
+   },
+   "seconds": 6.06,
+   "step": 17
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.308038,
+     0.137942
+    ],
+    "one_call_separate": [
+     0.065673,
+     0.010946
+    ],
+    "priced_adaptive": [
+     0.09526,
+     0.519183
+    ],
+    "priced_fixed_plan": [
+     0.195002,
+     0.307498
+    ],
+    "three_checks": [
+     0.140257,
+     0.127494
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.25,
+    "one_call_separate": 0.0312,
+    "priced_adaptive": 0.0625,
+    "priced_fixed_plan": 0.1875,
+    "three_checks": 0.1562
+   },
+   "seconds": 6.2,
+   "step": 18
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.320252,
+     0.119622
+    ],
+    "one_call_separate": [
+     0.314045,
+     0.052341
+    ],
+    "priced_adaptive": [
+     0.084351,
+     0.46113
+    ],
+    "priced_fixed_plan": [
+     0.1975,
+     0.30375
+    ],
+    "three_checks": [
+     0.168006,
+     0.003355
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.2031,
+    "one_call_separate": 0.4375,
+    "priced_adaptive": 0.0938,
+    "priced_fixed_plan": 0.2656,
+    "three_checks": 0.1875
+   },
+   "seconds": 7.27,
+   "step": 19
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.066463,
+     0.500305
+    ],
+    "one_call_separate": [
+     0.030636,
+     0.005106
+    ],
+    "priced_adaptive": [
+     0.07481,
+     0.488063
+    ],
+    "priced_fixed_plan": [
+     0.114786,
+     0.427821
+    ],
+    "three_checks": [
+     0.020819,
+     0.035265
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.125,
+    "one_call_separate": 0.0156,
+    "priced_adaptive": 0.1562,
+    "priced_fixed_plan": 0.125,
+    "three_checks": 0.0
+   },
+   "seconds": 5.15,
+   "step": 20
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.3268,
+     0.109799
+    ],
+    "one_call_separate": [
+     0.042326,
+     0.007054
+    ],
+    "priced_adaptive": [
+     0.303003,
+     0.130284
+    ],
+    "priced_fixed_plan": [
+     0.124109,
+     0.413836
+    ],
+    "three_checks": [
+     0.163412,
+     0.308417
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.3438,
+    "one_call_separate": 0.0312,
+    "priced_adaptive": 0.25,
+    "priced_fixed_plan": 0.1562,
+    "three_checks": 0.1406
+   },
+   "seconds": 6.17,
+   "step": 21
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.316285,
+     0.125572
+    ],
+    "one_call_separate": [
+     0.054732,
+     0.009122
+    ],
+    "priced_adaptive": [
+     0.314633,
+     0.150308
+    ],
+    "priced_fixed_plan": [
+     0.153848,
+     0.369228
+    ],
+    "three_checks": [
+     0.129482,
+     0.083454
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.3594,
+    "one_call_separate": 0.0625,
+    "priced_adaptive": 0.3906,
+    "priced_fixed_plan": 0.1406,
+    "three_checks": 0.1719
+   },
+   "seconds": 5.88,
+   "step": 22
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.100647,
+     0.44903
+    ],
+    "one_call_separate": [
+     0.069096,
+     0.011516
+    ],
+    "priced_adaptive": [
+     0.237986,
+     0.447717
+    ],
+    "priced_fixed_plan": [
+     0.1975,
+     0.30375
+    ],
+    "three_checks": [
+     0.199275,
+     0.010294
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.0781,
+    "one_call_separate": 0.0469,
+    "priced_adaptive": 0.2969,
+    "priced_fixed_plan": 0.2344,
+    "three_checks": 0.0625
+   },
+   "seconds": 5.42,
+   "step": 23
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.115685,
+     0.426472
+    ],
+    "one_call_separate": [
+     0.087194,
+     0.014532
+    ],
+    "priced_adaptive": [
+     0.117302,
+     0.402933
+    ],
+    "priced_fixed_plan": [
+     0.1975,
+     0.30375
+    ],
+    "three_checks": [
+     0.140013,
+     0.12998
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.1406,
+    "one_call_separate": 0.0625,
+    "priced_adaptive": 0.125,
+    "priced_fixed_plan": 0.125,
+    "three_checks": 0.1719
+   },
+   "seconds": 5.46,
+   "step": 24
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.152705,
+     0.370943
+    ],
+    "one_call_separate": [
+     0.244504,
+     0.040751
+    ],
+    "priced_adaptive": [
+     0.329022,
+     0.129041
+    ],
+    "priced_fixed_plan": [
+     0.217431,
+     0.273854
+    ],
+    "three_checks": [
+     0.271387,
+     0.040821
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.1875,
+    "one_call_separate": 0.2188,
+    "priced_adaptive": 0.2812,
+    "priced_fixed_plan": 0.1719,
+    "three_checks": 0.2344
+   },
+   "seconds": 5.42,
+   "step": 25
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.187525,
+     0.318712
+    ],
+    "one_call_separate": [
+     0.168765,
+     0.028127
+    ],
+    "priced_adaptive": [
+     0.211967,
+     0.247109
+    ],
+    "priced_fixed_plan": [
+     0.15615,
+     0.365775
+    ],
+    "three_checks": [
+     0.16299,
+     0.037324
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.1562,
+    "one_call_separate": 0.1875,
+    "priced_adaptive": 0.2344,
+    "priced_fixed_plan": 0.0625,
+    "three_checks": 0.1719
+   },
+   "seconds": 5.62,
+   "step": 26
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.222353,
+     0.266471
+    ],
+    "one_call_separate": [
+     0.205147,
+     0.034191
+    ],
+    "priced_adaptive": [
+     0.204098,
+     0.28794
+    ],
+    "priced_fixed_plan": [
+     0.241528,
+     0.237708
+    ],
+    "three_checks": [
+     0.153468,
+     0.264691
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.2812,
+    "one_call_separate": 0.1562,
+    "priced_adaptive": 0.1094,
+    "priced_fixed_plan": 0.1719,
+    "three_checks": 0.1094
+   },
+   "seconds": 5.33,
+   "step": 27
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.15615,
+     0.365775
+    ],
+    "one_call_separate": [
+     0.130669,
+     0.021778
+    ],
+    "priced_adaptive": [
+     0.1645,
+     0.152478
+    ],
+    "priced_fixed_plan": [
+     0.142663,
+     0.386006
+    ],
+    "three_checks": [
+     0.142978,
+     0.113167
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.125,
+    "one_call_separate": 0.1562,
+    "priced_adaptive": 0.1406,
+    "priced_fixed_plan": 0.1406,
+    "three_checks": 0.1406
+   },
+   "seconds": 5.69,
+   "step": 28
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.149306,
+     0.376041
+    ],
+    "one_call_separate": [
+     0.256404,
+     0.042734
+    ],
+    "priced_adaptive": [
+     0.308129,
+     0.350814
+    ],
+    "priced_fixed_plan": [
+     0.277814,
+     0.183279
+    ],
+    "three_checks": [
+     0.152684,
+     0.257897
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.2188,
+    "one_call_separate": 0.3281,
+    "priced_adaptive": 0.2812,
+    "priced_fixed_plan": 0.2656,
+    "three_checks": 0.0938
+   },
+   "seconds": 5.38,
+   "step": 29
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.270958,
+     0.193563
+    ],
+    "one_call_separate": [
+     0.258694,
+     0.043116
+    ],
+    "priced_adaptive": [
+     0.152686,
+     0.372609
+    ],
+    "priced_fixed_plan": [
+     0.263761,
+     0.204358
+    ],
+    "three_checks": [
+     0.13814,
+     0.025278
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.2031,
+    "one_call_separate": 0.2031,
+    "priced_adaptive": 0.1875,
+    "priced_fixed_plan": 0.1875,
+    "three_checks": 0.1094
+   },
+   "seconds": 5.93,
+   "step": 30
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.138355,
+     0.392468
+    ],
+    "one_call_separate": [
+     0.269671,
+     0.044945
+    ],
+    "priced_adaptive": [
+     0.271351,
+     0.174586
+    ],
+    "priced_fixed_plan": [
+     0.134149,
+     0.398777
+    ],
+    "three_checks": [
+     0.172469,
+     0.189254
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.125,
+    "one_call_separate": 0.2031,
+    "priced_adaptive": 0.3594,
+    "priced_fixed_plan": 0.1562,
+    "three_checks": 0.1406
+   },
+   "seconds": 5.47,
+   "step": 31
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.290452,
+     0.164322
+    ],
+    "one_call_separate": [
+     0.099047,
+     0.016508
+    ],
+    "priced_adaptive": [
+     0.333625,
+     0.30303
+    ],
+    "priced_fixed_plan": [
+     0.26995,
+     0.195075
+    ],
+    "three_checks": [
+     0.136443,
+     0.266712
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.2969,
+    "one_call_separate": 0.0312,
+    "priced_adaptive": 0.3125,
+    "priced_fixed_plan": 0.1875,
+    "three_checks": 0.2031
+   },
+   "seconds": 5.32,
+   "step": 32
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.304548,
+     0.143178
+    ],
+    "one_call_separate": [
+     0.295988,
+     0.049331
+    ],
+    "priced_adaptive": [
+     0.104454,
+     0.488167
+    ],
+    "priced_fixed_plan": [
+     0.111264,
+     0.433104
+    ],
+    "three_checks": [
+     0.208034,
+     0.285254
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.25,
+    "one_call_separate": 0.25,
+    "priced_adaptive": 0.1094,
+    "priced_fixed_plan": 0.125,
+    "three_checks": 0.1875
+   },
+   "seconds": 5.42,
+   "step": 33
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.102198,
+     0.446703
+    ],
+    "one_call_separate": [
+     0.310154,
+     0.051692
+    ],
+    "priced_adaptive": [
+     0.122216,
+     0.158127
+    ],
+    "priced_fixed_plan": [
+     0.10458,
+     0.44313
+    ],
+    "three_checks": [
+     0.279433,
+     0.098376
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.0469,
+    "one_call_separate": 0.1875,
+    "priced_adaptive": 0.1406,
+    "priced_fixed_plan": 0.0625,
+    "three_checks": 0.1875
+   },
+   "seconds": 6.33,
+   "step": 34
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.324403,
+     0.113396
+    ],
+    "one_call_separate": [
+     0.318254,
+     0.053042
+    ],
+    "priced_adaptive": [
+     0.338905,
+     0.087456
+    ],
+    "priced_fixed_plan": [
+     0.091285,
+     0.463072
+    ],
+    "three_checks": [
+     0.130188,
+     0.088836
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.2969,
+    "one_call_separate": 0.2812,
+    "priced_adaptive": 0.4062,
+    "priced_fixed_plan": 0.125,
+    "three_checks": 0.0938
+   },
+   "seconds": 5.51,
+   "step": 35
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.336417,
+     0.095374
+    ],
+    "one_call_separate": [
+     0.045332,
+     0.007555
+    ],
+    "priced_adaptive": [
+     0.083853,
+     0.488504
+    ],
+    "priced_fixed_plan": [
+     0.092645,
+     0.461032
+    ],
+    "three_checks": [
+     0.163624,
+     0.32994
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.2656,
+    "one_call_separate": 0.0312,
+    "priced_adaptive": 0.1406,
+    "priced_fixed_plan": 0.1406,
+    "three_checks": 0.125
+   },
+   "seconds": 5.44,
+   "step": 36
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.339311,
+     0.091034
+    ],
+    "one_call_separate": [
+     0.043507,
+     0.007251
+    ],
+    "priced_adaptive": [
+     0.329335,
+     0.091313
+    ],
+    "priced_fixed_plan": [
+     0.10458,
+     0.44313
+    ],
+    "three_checks": [
+     0.17215,
+     0.010873
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.3438,
+    "one_call_separate": 0.0625,
+    "priced_adaptive": 0.3594,
+    "priced_fixed_plan": 0.0938,
+    "three_checks": 0.2031
+   },
+   "seconds": 5.42,
+   "step": 37
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.340488,
+     0.089268
+    ],
+    "one_call_separate": [
+     0.338369,
+     0.056395
+    ],
+    "priced_adaptive": [
+     0.347654,
+     0.112803
+    ],
+    "priced_fixed_plan": [
+     0.292138,
+     0.161793
+    ],
+    "three_checks": [
+     0.275077,
+     0.007392
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.3125,
+    "one_call_separate": 0.2812,
+    "priced_adaptive": 0.3281,
+    "priced_fixed_plan": 0.3125,
+    "three_checks": 0.4062
+   },
+   "seconds": 5.61,
+   "step": 38
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.347691,
+     0.078464
+    ],
+    "one_call_separate": [
+     0.346359,
+     0.057726
+    ],
+    "priced_adaptive": [
+     0.068553,
+     0.089968
+    ],
+    "priced_fixed_plan": [
+     0.116592,
+     0.425112
+    ],
+    "three_checks": [
+     0.317098,
+     0.001182
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.4375,
+    "one_call_separate": 0.3125,
+    "priced_adaptive": 0.0469,
+    "priced_fixed_plan": 0.0469,
+    "three_checks": 0.2969
+   },
+   "seconds": 5.29,
+   "step": 39
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.352065,
+     0.071903
+    ],
+    "one_call_separate": [
+     0.022937,
+     0.003823
+    ],
+    "priced_adaptive": [
+     0.333519,
+     0.093902
+    ],
+    "priced_fixed_plan": [
+     0.106206,
+     0.440691
+    ],
+    "three_checks": [
+     0.327268,
+     0.033631
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.375,
+    "one_call_separate": 0.0312,
+    "priced_adaptive": 0.2812,
+    "priced_fixed_plan": 0.0469,
+    "three_checks": 0.375
+   },
+   "seconds": 5.35,
+   "step": 40
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.053268,
+     0.520098
+    ],
+    "one_call_separate": [
+     0.016821,
+     0.002803
+    ],
+    "priced_adaptive": [
+     0.349497,
+     0.075802
+    ],
+    "priced_fixed_plan": [
+     0.275891,
+     0.186164
+    ],
+    "three_checks": [
+     0.173981,
+     0.415387
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.0625,
+    "one_call_separate": 0.0312,
+    "priced_adaptive": 0.3594,
+    "priced_fixed_plan": 0.1719,
+    "three_checks": 0.0781
+   },
+   "seconds": 5.4,
+   "step": 41
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.356052,
+     0.065921
+    ],
+    "one_call_separate": [
+     0.355921,
+     0.05932
+    ],
+    "priced_adaptive": [
+     0.351076,
+     0.519983
+    ],
+    "priced_fixed_plan": [
+     0.285214,
+     0.172179
+    ],
+    "three_checks": [
+     0.013469,
+     0.000476
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.3438,
+    "one_call_separate": 0.3125,
+    "priced_adaptive": 0.3281,
+    "priced_fixed_plan": 0.2812,
+    "three_checks": 0.0
+   },
+   "seconds": 4.47,
+   "step": 42
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.357234,
+     0.064149
+    ],
+    "one_call_separate": [
+     0.35712,
+     0.05952
+    ],
+    "priced_adaptive": [
+     0.357629,
+     0.069272
+    ],
+    "priced_fixed_plan": [
+     0.28699,
+     0.169515
+    ],
+    "three_checks": [
+     0.176042,
+     0.413835
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.3125,
+    "one_call_separate": 0.3594,
+    "priced_adaptive": 0.3594,
+    "priced_fixed_plan": 0.25,
+    "three_checks": 0.1719
+   },
+   "seconds": 5.08,
+   "step": 43
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.046607,
+     0.53009
+    ],
+    "one_call_separate": [
+     0.009488,
+     0.001581
+    ],
+    "priced_adaptive": [
+     0.355285,
+     0.067009
+    ],
+    "priced_fixed_plan": [
+     0.10458,
+     0.44313
+    ],
+    "three_checks": [
+     0.124321,
+     0.413095
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.0469,
+    "one_call_separate": 0.0312,
+    "priced_adaptive": 0.4219,
+    "priced_fixed_plan": 0.0938,
+    "three_checks": 0.1562
+   },
+   "seconds": 5.58,
+   "step": 44
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.357972,
+     0.063043
+    ],
+    "one_call_separate": [
+     0.358008,
+     0.059668
+    ],
+    "priced_adaptive": [
+     0.358471,
+     0.062326
+    ],
+    "priced_fixed_plan": [
+     0.102984,
+     0.445524
+    ],
+    "three_checks": [
+     0.340971,
+     0.010671
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.2656,
+    "one_call_separate": 0.4844,
+    "priced_adaptive": 0.4219,
+    "priced_fixed_plan": 0.0938,
+    "three_checks": 0.375
+   },
+   "seconds": 5.21,
+   "step": 45
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.35738,
+     0.06393
+    ],
+    "one_call_separate": [
+     0.026149,
+     0.004358
+    ],
+    "priced_adaptive": [
+     0.054681,
+     0.518061
+    ],
+    "priced_fixed_plan": [
+     0.107862,
+     0.438207
+    ],
+    "three_checks": [
+     0.173606,
+     0.009269
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.4688,
+    "one_call_separate": 0.0312,
+    "priced_adaptive": 0.0,
+    "priced_fixed_plan": 0.0938,
+    "three_checks": 0.125
+   },
+   "seconds": 5.63,
+   "step": 46
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.354332,
+     0.068502
+    ],
+    "one_call_separate": [
+     0.355559,
+     0.05926
+    ],
+    "priced_adaptive": [
+     0.352218,
+     0.07161
+    ],
+    "priced_fixed_plan": [
+     0.116592,
+     0.425112
+    ],
+    "three_checks": [
+     0.124613,
+     0.390756
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.375,
+    "one_call_separate": 0.3125,
+    "priced_adaptive": 0.3125,
+    "priced_fixed_plan": 0.1719,
+    "three_checks": 0.0312
+   },
+   "seconds": 5.62,
+   "step": 47
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.095452,
+     0.456822
+    ],
+    "one_call_separate": [
+     0.078242,
+     0.01304
+    ],
+    "priced_adaptive": [
+     0.357632,
+     0.063681
+    ],
+    "priced_fixed_plan": [
+     0.116592,
+     0.425112
+    ],
+    "three_checks": [
+     0.33464,
+     0.016501
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.0938,
+    "one_call_separate": 0.0781,
+    "priced_adaptive": 0.3906,
+    "priced_fixed_plan": 0.125,
+    "three_checks": 0.4062
+   },
+   "seconds": 5.23,
+   "step": 48
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.13005,
+     0.404925
+    ],
+    "one_call_separate": [
+     0.110649,
+     0.018441
+    ],
+    "priced_adaptive": [
+     0.13362,
+     0.398777
+    ],
+    "priced_fixed_plan": [
+     0.255146,
+     0.217281
+    ],
+    "three_checks": [
+     0.098897,
+     0.296193
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.1406,
+    "one_call_separate": 0.0938,
+    "priced_adaptive": 0.125,
+    "priced_fixed_plan": 0.2812,
+    "three_checks": 0.1562
+   },
+   "seconds": 5.29,
+   "step": 49
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.281573,
+     0.177641
+    ],
+    "one_call_separate": [
+     0.143932,
+     0.023989
+    ],
+    "priced_adaptive": [
+     0.173908,
+     0.324064
+    ],
+    "priced_fixed_plan": [
+     0.158472,
+     0.362292
+    ],
+    "three_checks": [
+     0.166289,
+     0.121961
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.2812,
+    "one_call_separate": 0.0625,
+    "priced_adaptive": 0.1562,
+    "priced_fixed_plan": 0.1406,
+    "three_checks": 0.1094
+   },
+   "seconds": 5.45,
+   "step": 50
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.185044,
+     0.322434
+    ],
+    "one_call_separate": [
+     0.263181,
+     0.043864
+    ],
+    "priced_adaptive": [
+     0.240845,
+     0.168862
+    ],
+    "priced_fixed_plan": [
+     0.222353,
+     0.266471
+    ],
+    "three_checks": [
+     0.048742,
+     0.003697
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.125,
+    "one_call_separate": 0.3125,
+    "priced_adaptive": 0.25,
+    "priced_fixed_plan": 0.25,
+    "three_checks": 0.0625
+   },
+   "seconds": 5.39,
+   "step": 51
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.23206,
+     0.25191
+    ],
+    "one_call_separate": [
+     0.249351,
+     0.041559
+    ],
+    "priced_adaptive": [
+     0.23349,
+     0.14266
+    ],
+    "priced_fixed_plan": [
+     0.177647,
+     0.333529
+    ],
+    "three_checks": [
+     0.05288,
+     0.003359
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.25,
+    "one_call_separate": 0.2656,
+    "priced_adaptive": 0.2344,
+    "priced_fixed_plan": 0.25,
+    "three_checks": 0.0469
+   },
+   "seconds": 5.31,
+   "step": 52
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.252931,
+     0.220603
+    ],
+    "one_call_separate": [
+     0.194034,
+     0.032339
+    ],
+    "priced_adaptive": [
+     0.088515,
+     0.481146
+    ],
+    "priced_fixed_plan": [
+     0.180104,
+     0.329845
+    ],
+    "three_checks": [
+     0.052959,
+     0.004124
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.375,
+    "one_call_separate": 0.2344,
+    "priced_adaptive": 0.0625,
+    "priced_fixed_plan": 0.1719,
+    "three_checks": 0.0938
+   },
+   "seconds": 5.31,
+   "step": 53
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.217431,
+     0.273854
+    ],
+    "one_call_separate": [
+     0.216068,
+     0.036011
+    ],
+    "priced_adaptive": [
+     0.326745,
+     0.117196
+    ],
+    "priced_fixed_plan": [
+     0.172768,
+     0.340849
+    ],
+    "three_checks": [
+     0.162366,
+     0.160278
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.2656,
+    "one_call_separate": 0.2344,
+    "priced_adaptive": 0.3281,
+    "priced_fixed_plan": 0.1719,
+    "three_checks": 0.1562
+   },
+   "seconds": 5.69,
+   "step": 54
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.337747,
+     0.09338
+    ],
+    "one_call_separate": [
+     0.35542,
+     0.059237
+    ],
+    "priced_adaptive": [
+     0.347603,
+     0.069677
+    ],
+    "priced_fixed_plan": [
+     0.187525,
+     0.318712
+    ],
+    "three_checks": [
+     0.170768,
+     0.001037
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.375,
+    "one_call_separate": 0.3281,
+    "priced_adaptive": 0.3906,
+    "priced_fixed_plan": 0.2344,
+    "three_checks": 0.1875
+   },
+   "seconds": 5.17,
+   "step": 55
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.358156,
+     0.062767
+    ],
+    "one_call_separate": [
+     0.308797,
+     0.051466
+    ],
+    "priced_adaptive": [
+     0.171284,
+     0.342827
+    ],
+    "priced_fixed_plan": [
+     0.250694,
+     0.22396
+    ],
+    "three_checks": [
+     0.174565,
+     1.2e-05
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.2812,
+    "one_call_separate": 0.2812,
+    "priced_adaptive": 0.1562,
+    "priced_fixed_plan": 0.3438,
+    "three_checks": 0.25
+   },
+   "seconds": 5.18,
+   "step": 56
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.330758,
+     0.103863
+    ],
+    "one_call_separate": [
+     0.359284,
+     0.059881
+    ],
+    "priced_adaptive": [
+     0.359025,
+     0.061645
+    ],
+    "priced_fixed_plan": [
+     0.13005,
+     0.404925
+    ],
+    "three_checks": [
+     0.174571,
+     2.1e-05
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.375,
+    "one_call_separate": 0.3594,
+    "priced_adaptive": 0.2656,
+    "priced_fixed_plan": 0.125,
+    "three_checks": 0.2031
+   },
+   "seconds": 5.13,
+   "step": 57
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.348583,
+     0.077126
+    ],
+    "one_call_separate": [
+     0.347908,
+     0.057985
+    ],
+    "priced_adaptive": [
+     0.358259,
+     0.065707
+    ],
+    "priced_fixed_plan": [
+     0.067232,
+     0.499152
+    ],
+    "three_checks": [
+     0.174371,
+     0.322692
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.2812,
+    "one_call_separate": 0.375,
+    "priced_adaptive": 0.375,
+    "priced_fixed_plan": 0.0781,
+    "three_checks": 0.1719
+   },
+   "seconds": 5.49,
+   "step": 58
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.355214,
+     0.067179
+    ],
+    "one_call_separate": [
+     0.353957,
+     0.058993
+    ],
+    "priced_adaptive": [
+     0.357384,
+     0.064052
+    ],
+    "priced_fixed_plan": [
+     0.350761,
+     0.073858
+    ],
+    "three_checks": [
+     0.005902,
+     0.001043
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.4375,
+    "one_call_separate": 0.4375,
+    "priced_adaptive": 0.4844,
+    "priced_fixed_plan": 0.2969,
+    "three_checks": 0.0
+   },
+   "seconds": 4.79,
+   "step": 59
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.357808,
+     0.063288
+    ],
+    "one_call_separate": [
+     0.357052,
+     0.059509
+    ],
+    "priced_adaptive": [
+     0.359561,
+     0.061118
+    ],
+    "priced_fixed_plan": [
+     0.357842,
+     0.063238
+    ],
+    "three_checks": [
+     0.172369,
+     0.002065
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.3438,
+    "one_call_separate": 0.3125,
+    "priced_adaptive": 0.3125,
+    "priced_fixed_plan": 0.4531,
+    "three_checks": 0.1094
+   },
+   "seconds": 6.2,
+   "step": 60
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.35381,
+     0.069286
+    ],
+    "one_call_separate": [
+     0.358366,
+     0.059728
+    ],
+    "priced_adaptive": [
+     0.359573,
+     0.060509
+    ],
+    "priced_fixed_plan": [
+     0.348754,
+     0.07687
+    ],
+    "three_checks": [
+     0.173889,
+     7e-06
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.3594,
+    "one_call_separate": 0.3906,
+    "priced_adaptive": 0.3594,
+    "priced_fixed_plan": 0.4219,
+    "three_checks": 0.125
+   },
+   "seconds": 5.16,
+   "step": 61
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.359302,
+     0.061046
+    ],
+    "one_call_separate": [
+     0.359388,
+     0.059898
+    ],
+    "priced_adaptive": [
+     0.359243,
+     0.061221
+    ],
+    "priced_fixed_plan": [
+     0.073667,
+     0.489499
+    ],
+    "three_checks": [
+     0.191351,
+     5e-06
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.3906,
+    "one_call_separate": 0.375,
+    "priced_adaptive": 0.3281,
+    "priced_fixed_plan": 0.0312,
+    "three_checks": 0.1719
+   },
+   "seconds": 5.38,
+   "step": 62
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.356231,
+     0.065653
+    ],
+    "one_call_separate": [
+     0.359434,
+     0.059906
+    ],
+    "priced_adaptive": [
+     0.34507,
+     0.082141
+    ],
+    "priced_fixed_plan": [
+     0.064275,
+     0.503588
+    ],
+    "three_checks": [
+     0.004171,
+     4e-06
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.3438,
+    "one_call_separate": 0.3281,
+    "priced_adaptive": 0.375,
+    "priced_fixed_plan": 0.1562,
+    "three_checks": 0.0
+   },
+   "seconds": 5.0,
+   "step": 63
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.34917,
+     0.076245
+    ],
+    "one_call_separate": [
+     0.35884,
+     0.059807
+    ],
+    "priced_adaptive": [
+     0.355369,
+     0.061055
+    ],
+    "priced_fixed_plan": [
+     0.040315,
+     0.539527
+    ],
+    "three_checks": [
+     0.199447,
+     1.2e-05
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.3906,
+    "one_call_separate": 0.3594,
+    "priced_adaptive": 0.3594,
+    "priced_fixed_plan": 0.0625,
+    "three_checks": 0.2188
+   },
+   "seconds": 4.76,
+   "step": 64
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.359804,
+     0.060294
+    ],
+    "one_call_separate": [
+     0.359744,
+     0.059957
+    ],
+    "priced_adaptive": [
+     0.337299,
+     0.082142
+    ],
+    "priced_fixed_plan": [
+     0.359854,
+     0.060218
+    ],
+    "three_checks": [
+     0.152358,
+     5e-06
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.2812,
+    "one_call_separate": 0.375,
+    "priced_adaptive": 0.3594,
+    "priced_fixed_plan": 0.375,
+    "three_checks": 0.125
+   },
+   "seconds": 7.37,
+   "step": 65
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.155933,
+     0.3661
+    ],
+    "one_call_separate": [
+     0.359844,
+     0.059974
+    ],
+    "priced_adaptive": [
+     0.16315,
+     0.187244
+    ],
+    "priced_fixed_plan": [
+     0.040179,
+     0.539732
+    ],
+    "three_checks": [
+     0.093457,
+     0.003812
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.1406,
+    "one_call_separate": 0.4062,
+    "priced_adaptive": 0.25,
+    "priced_fixed_plan": 0.0156,
+    "three_checks": 0.1719
+   },
+   "seconds": 13.15,
+   "step": 66
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.359864,
+     0.060203
+    ],
+    "one_call_separate": [
+     0.359824,
+     0.059971
+    ],
+    "priced_adaptive": [
+     0.358623,
+     0.061825
+    ],
+    "priced_fixed_plan": [
+     0.134669,
+     0.397997
+    ],
+    "three_checks": [
+     0.144011,
+     6e-05
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.3594,
+    "one_call_separate": 0.3438,
+    "priced_adaptive": 0.3594,
+    "priced_fixed_plan": 0.1094,
+    "three_checks": 0.0938
+   },
+   "seconds": 7.5,
+   "step": 67
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.359832,
+     0.060251
+    ],
+    "one_call_separate": [
+     0.359941,
+     0.05999
+    ],
+    "priced_adaptive": [
+     0.359621,
+     0.060464
+    ],
+    "priced_fixed_plan": [
+     0.181335,
+     0.327997
+    ],
+    "three_checks": [
+     0.157503,
+     0.000106
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.2656,
+    "one_call_separate": 0.4219,
+    "priced_adaptive": 0.3906,
+    "priced_fixed_plan": 0.1719,
+    "three_checks": 0.1406
+   },
+   "seconds": 5.93,
+   "step": 68
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.359803,
+     0.060296
+    ],
+    "one_call_separate": [
+     0.359704,
+     0.059951
+    ],
+    "priced_adaptive": [
+     0.359819,
+     0.062173
+    ],
+    "priced_fixed_plan": [
+     0.040141,
+     0.539788
+    ],
+    "three_checks": [
+     0.024036,
+     0.000703
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.3281,
+    "one_call_separate": 0.4219,
+    "priced_adaptive": 0.3438,
+    "priced_fixed_plan": 0.0312,
+    "three_checks": 0.0312
+   },
+   "seconds": 5.59,
+   "step": 69
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.35994,
+     0.06009
+    ],
+    "one_call_separate": [
+     0.359921,
+     0.059987
+    ],
+    "priced_adaptive": [
+     0.357063,
+     0.064187
+    ],
+    "priced_fixed_plan": [
+     0.138355,
+     0.392468
+    ],
+    "three_checks": [
+     0.08407,
+     0.002485
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.4375,
+    "one_call_separate": 0.3281,
+    "priced_adaptive": 0.3281,
+    "priced_fixed_plan": 0.1875,
+    "three_checks": 0.0625
+   },
+   "seconds": 6.29,
+   "step": 70
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.359924,
+     0.060114
+    ],
+    "one_call_separate": [
+     0.359897,
+     0.059983
+    ],
+    "priced_adaptive": [
+     0.353718,
+     0.069679
+    ],
+    "priced_fixed_plan": [
+     0.089954,
+     0.46507
+    ],
+    "three_checks": [
+     0.174419,
+     0.221982
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.4375,
+    "one_call_separate": 0.3438,
+    "priced_adaptive": 0.3438,
+    "priced_fixed_plan": 0.1094,
+    "three_checks": 0.1719
+   },
+   "seconds": 7.65,
+   "step": 71
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.055071,
+     0.517394
+    ],
+    "one_call_separate": [
+     0.359798,
+     0.059966
+    ],
+    "priced_adaptive": [
+     0.087375,
+     0.468937
+    ],
+    "priced_fixed_plan": [
+     0.356893,
+     0.06466
+    ],
+    "three_checks": [
+     0.173151,
+     0.022479
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.0625,
+    "one_call_separate": 0.3281,
+    "priced_adaptive": 0.0781,
+    "priced_fixed_plan": 0.2656,
+    "three_checks": 0.2344
+   },
+   "seconds": 8.2,
+   "step": 72
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.359849,
+     0.060227
+    ],
+    "one_call_separate": [
+     0.35978,
+     0.059963
+    ],
+    "priced_adaptive": [
+     0.074642,
+     0.488038
+    ],
+    "priced_fixed_plan": [
+     0.356591,
+     0.065113
+    ],
+    "three_checks": [
+     0.192503,
+     0.000523
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.25,
+    "one_call_separate": 0.4219,
+    "priced_adaptive": 0.0625,
+    "priced_fixed_plan": 0.3594,
+    "three_checks": 0.1562
+   },
+   "seconds": 6.49,
+   "step": 73
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.040323,
+     0.539516
+    ],
+    "one_call_separate": [
+     0.359828,
+     0.059971
+    ],
+    "priced_adaptive": [
+     0.314777,
+     0.1277
+    ],
+    "priced_fixed_plan": [
+     0.041386,
+     0.537921
+    ],
+    "three_checks": [
+     0.311672,
+     0.044169
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.0625,
+    "one_call_separate": 0.3594,
+    "priced_adaptive": 0.375,
+    "priced_fixed_plan": 0.0625,
+    "three_checks": 0.3594
+   },
+   "seconds": 6.07,
+   "step": 74
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.040253,
+     0.53962
+    ],
+    "one_call_separate": [
+     0.359781,
+     0.059964
+    ],
+    "priced_adaptive": [
+     0.359964,
+     0.060293
+    ],
+    "priced_fixed_plan": [
+     0.040598,
+     0.539103
+    ],
+    "three_checks": [
+     0.33678,
+     3.2e-05
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.0469,
+    "one_call_separate": 0.4375,
+    "priced_adaptive": 0.4062,
+    "priced_fixed_plan": 0.0312,
+    "three_checks": 0.2969
+   },
+   "seconds": 5.61,
+   "step": 75
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.359831,
+     0.060253
+    ],
+    "one_call_separate": [
+     0.000534,
+     8.9e-05
+    ],
+    "priced_adaptive": [
+     0.063767,
+     0.506504
+    ],
+    "priced_fixed_plan": [
+     0.359648,
+     0.060527
+    ],
+    "three_checks": [
+     0.326566,
+     0.025177
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.2969,
+    "one_call_separate": 0.0,
+    "priced_adaptive": 0.0156,
+    "priced_fixed_plan": 0.3594,
+    "three_checks": 0.4219
+   },
+   "seconds": 5.96,
+   "step": 76
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.040197,
+     0.539704
+    ],
+    "one_call_separate": [
+     0.35976,
+     0.05996
+    ],
+    "priced_adaptive": [
+     0.341467,
+     0.087801
+    ],
+    "priced_fixed_plan": [
+     0.359626,
+     0.060561
+    ],
+    "three_checks": [
+     0.174996,
+     0.422066
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.0469,
+    "one_call_separate": 0.3594,
+    "priced_adaptive": 0.2969,
+    "priced_fixed_plan": 0.375,
+    "three_checks": 0.2188
+   },
+   "seconds": 5.66,
+   "step": 77
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.359801,
+     0.060298
+    ],
+    "one_call_separate": [
+     0.000366,
+     6.1e-05
+    ],
+    "priced_adaptive": [
+     0.359388,
+     0.060032
+    ],
+    "priced_fixed_plan": [
+     0.041132,
+     0.538302
+    ],
+    "three_checks": [
+     0.173509,
+     0.406219
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.4844,
+    "one_call_separate": 0.0,
+    "priced_adaptive": 0.3281,
+    "priced_fixed_plan": 0.0469,
+    "three_checks": 0.125
+   },
+   "seconds": 5.39,
+   "step": 78
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.040205,
+     0.539692
+    ],
+    "one_call_separate": [
+     0.359701,
+     0.05995
+    ],
+    "priced_adaptive": [
+     0.348043,
+     0.077935
+    ],
+    "priced_fixed_plan": [
+     0.040984,
+     0.538524
+    ],
+    "three_checks": [
+     0.120341,
+     0.409691
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.0312,
+    "one_call_separate": 0.2969,
+    "priced_adaptive": 0.3906,
+    "priced_fixed_plan": 0.0156,
+    "three_checks": 0.1094
+   },
+   "seconds": 5.84,
+   "step": 79
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.359754,
+     0.060368
+    ],
+    "one_call_separate": [
+     0.000362,
+     6e-05
+    ],
+    "priced_adaptive": [
+     0.049065,
+     0.526393
+    ],
+    "priced_fixed_plan": [
+     0.041365,
+     0.537953
+    ],
+    "three_checks": [
+     0.17493,
+     0.411458
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.375,
+    "one_call_separate": 0.0,
+    "priced_adaptive": 0.0312,
+    "priced_fixed_plan": 0.0938,
+    "three_checks": 0.2031
+   },
+   "seconds": 5.84,
+   "step": 80
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.040303,
+     0.539545
+    ],
+    "one_call_separate": [
+     0.359559,
+     0.059926
+    ],
+    "priced_adaptive": [
+     0.046767,
+     0.52986
+    ],
+    "priced_fixed_plan": [
+     0.35825,
+     0.062625
+    ],
+    "three_checks": [
+     0.005856,
+     0.007064
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.0469,
+    "one_call_separate": 0.375,
+    "priced_adaptive": 0.0625,
+    "priced_fixed_plan": 0.4531,
+    "three_checks": 0.0
+   },
+   "seconds": 4.41,
+   "step": 81
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.359634,
+     0.060548
+    ],
+    "one_call_separate": [
+     0.359515,
+     0.059919
+    ],
+    "priced_adaptive": [
+     0.046569,
+     0.539455
+    ],
+    "priced_fixed_plan": [
+     0.359393,
+     0.060911
+    ],
+    "three_checks": [
+     0.174882,
+     0.414253
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.4062,
+    "one_call_separate": 0.3438,
+    "priced_adaptive": 0.0312,
+    "priced_fixed_plan": 0.375,
+    "three_checks": 0.2188
+   },
+   "seconds": 5.71,
+   "step": 82
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.040374,
+     0.539439
+    ],
+    "one_call_separate": [
+     0.000475,
+     7.9e-05
+    ],
+    "priced_adaptive": [
+     0.359981,
+     0.070053
+    ],
+    "priced_fixed_plan": [
+     0.359344,
+     0.060984
+    ],
+    "three_checks": [
+     0.001722,
+     0.005873
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.0625,
+    "one_call_separate": 0.0156,
+    "priced_adaptive": 0.375,
+    "priced_fixed_plan": 0.4062,
+    "three_checks": 0.0156
+   },
+   "seconds": 5.83,
+   "step": 83
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.040488,
+     0.539268
+    ],
+    "one_call_separate": [
+     0.000591,
+     9.9e-05
+    ],
+    "priced_adaptive": [
+     0.354177,
+     0.060033
+    ],
+    "priced_fixed_plan": [
+     0.359291,
+     0.061064
+    ],
+    "three_checks": [
+     0.121023,
+     2e-05
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.0469,
+    "one_call_separate": 0.0,
+    "priced_adaptive": 0.4219,
+    "priced_fixed_plan": 0.4062,
+    "three_checks": 0.1562
+   },
+   "seconds": 5.72,
+   "step": 84
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.359008,
+     0.061488
+    ],
+    "one_call_separate": [
+     0.001116,
+     0.000186
+    ],
+    "priced_adaptive": [
+     0.040964,
+     0.069242
+    ],
+    "priced_fixed_plan": [
+     0.358635,
+     0.062047
+    ],
+    "three_checks": [
+     0.122507,
+     8.7e-05
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.3125,
+    "one_call_separate": 0.0,
+    "priced_adaptive": 0.0469,
+    "priced_fixed_plan": 0.375,
+    "three_checks": 0.1094
+   },
+   "seconds": 5.74,
+   "step": 85
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.358181,
+     0.062729
+    ],
+    "one_call_separate": [
+     0.357753,
+     0.059626
+    ],
+    "priced_adaptive": [
+     0.044641,
+     0.533004
+    ],
+    "priced_fixed_plan": [
+     0.356202,
+     0.065697
+    ],
+    "three_checks": [
+     0.346132,
+     3.6e-05
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.2344,
+    "one_call_separate": 0.3281,
+    "priced_adaptive": 0.0625,
+    "priced_fixed_plan": 0.375,
+    "three_checks": 0.3906
+   },
+   "seconds": 4.78,
+   "step": 86
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.357339,
+     0.063992
+    ],
+    "one_call_separate": [
+     0.003017,
+     0.000503
+    ],
+    "priced_adaptive": [
+     0.355608,
+     0.060047
+    ],
+    "priced_fixed_plan": [
+     0.357125,
+     0.064313
+    ],
+    "three_checks": [
+     0.174988,
+     0.004069
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.3906,
+    "one_call_separate": 0.0156,
+    "priced_adaptive": 0.375,
+    "priced_fixed_plan": 0.3438,
+    "three_checks": 0.2188
+   },
+   "seconds": 6.51,
+   "step": 87
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.35388,
+     0.06918
+    ],
+    "one_call_separate": [
+     0.35251,
+     0.058752
+    ],
+    "priced_adaptive": [
+     0.040073,
+     0.535419
+    ],
+    "priced_fixed_plan": [
+     0.355359,
+     0.066962
+    ],
+    "three_checks": [
+     0.174332,
+     0.013704
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.2969,
+    "one_call_separate": 0.4688,
+    "priced_adaptive": 0.0469,
+    "priced_fixed_plan": 0.3594,
+    "three_checks": 0.2031
+   },
+   "seconds": 6.17,
+   "step": 88
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.349332,
+     0.076002
+    ],
+    "one_call_separate": [
+     0.347443,
+     0.057907
+    ],
+    "priced_adaptive": [
+     0.357651,
+     0.063546
+    ],
+    "priced_fixed_plan": [
+     0.351943,
+     0.072086
+    ],
+    "three_checks": [
+     0.342342,
+     0.001994
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.3125,
+    "one_call_separate": 0.2969,
+    "priced_adaptive": 0.3906,
+    "priced_fixed_plan": 0.3125,
+    "three_checks": 0.2969
+   },
+   "seconds": 5.95,
+   "step": 89
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.353543,
+     0.069685
+    ],
+    "one_call_separate": [
+     0.352424,
+     0.058737
+    ],
+    "priced_adaptive": [
+     0.357942,
+     0.06979
+    ],
+    "priced_fixed_plan": [
+     0.35596,
+     0.06606
+    ],
+    "three_checks": [
+     0.12301,
+     0.0023
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.4531,
+    "one_call_separate": 0.2344,
+    "priced_adaptive": 0.375,
+    "priced_fixed_plan": 0.4375,
+    "three_checks": 0.1719
+   },
+   "seconds": 5.86,
+   "step": 90
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.04374,
+     0.53439
+    ],
+    "one_call_separate": [
+     0.004224,
+     0.000704
+    ],
+    "priced_adaptive": [
+     0.357738,
+     0.535999
+    ],
+    "priced_fixed_plan": [
+     0.04262,
+     0.53607
+    ],
+    "three_checks": [
+     0.347226,
+     2.8e-05
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.0625,
+    "one_call_separate": 0.0,
+    "priced_adaptive": 0.3125,
+    "priced_fixed_plan": 0.0469,
+    "three_checks": 0.375
+   },
+   "seconds": 4.82,
+   "step": 91
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.042342,
+     0.536488
+    ],
+    "one_call_separate": [
+     0.357664,
+     0.059611
+    ],
+    "priced_adaptive": [
+     0.04292,
+     0.535594
+    ],
+    "priced_fixed_plan": [
+     0.04167,
+     0.537494
+    ],
+    "three_checks": [
+     0.174627,
+     2.2e-05
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.0781,
+    "one_call_separate": 0.2969,
+    "priced_adaptive": 0.0781,
+    "priced_fixed_plan": 0.0469,
+    "three_checks": 0.1562
+   },
+   "seconds": 5.64,
+   "step": 92
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.358587,
+     0.06212
+    ],
+    "one_call_separate": [
+     0.358341,
+     0.059723
+    ],
+    "priced_adaptive": [
+     0.359959,
+     0.060043
+    ],
+    "priced_fixed_plan": [
+     0.358108,
+     0.062837
+    ],
+    "three_checks": [
+     0.174705,
+     0.417117
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.3438,
+    "one_call_separate": 0.3438,
+    "priced_adaptive": 0.4219,
+    "priced_fixed_plan": 0.2031,
+    "three_checks": 0.1719
+   },
+   "seconds": 6.23,
+   "step": 93
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.359068,
+     0.061398
+    ],
+    "one_call_separate": [
+     0.001329,
+     0.000222
+    ],
+    "priced_adaptive": [
+     0.359979,
+     0.060033
+    ],
+    "priced_fixed_plan": [
+     0.041344,
+     0.537985
+    ],
+    "three_checks": [
+     0.17465,
+     0.003115
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.375,
+    "one_call_separate": 0.0,
+    "priced_adaptive": 0.25,
+    "priced_fixed_plan": 0.0469,
+    "three_checks": 0.1875
+   },
+   "seconds": 5.07,
+   "step": 94
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.359296,
+     0.061056
+    ],
+    "one_call_separate": [
+     0.000985,
+     0.000164
+    ],
+    "priced_adaptive": [
+     0.359159,
+     0.533778
+    ],
+    "priced_fixed_plan": [
+     0.040889,
+     0.538666
+    ],
+    "three_checks": [
+     0.124342,
+     0.415758
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.4531,
+    "one_call_separate": 0.0,
+    "priced_adaptive": 0.4062,
+    "priced_fixed_plan": 0.0156,
+    "three_checks": 0.1406
+   },
+   "seconds": 4.75,
+   "step": 95
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.359452,
+     0.060823
+    ],
+    "one_call_separate": [
+     0.359371,
+     0.059895
+    ],
+    "priced_adaptive": [
+     0.356325,
+     0.065502
+    ],
+    "priced_fixed_plan": [
+     0.040704,
+     0.538944
+    ],
+    "three_checks": [
+     0.347745,
+     3.6e-05
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.2969,
+    "one_call_separate": 0.5781,
+    "priced_adaptive": 0.4375,
+    "priced_fixed_plan": 0.0469,
+    "three_checks": 0.3281
+   },
+   "seconds": 3.99,
+   "step": 96
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.359563,
+     0.060656
+    ],
+    "one_call_separate": [
+     0.359488,
+     0.059915
+    ],
+    "priced_adaptive": [
+     0.043782,
+     0.065352
+    ],
+    "priced_fixed_plan": [
+     0.040346,
+     0.539481
+    ],
+    "three_checks": [
+     0.121496,
+     0.41565
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.4062,
+    "one_call_separate": 0.4219,
+    "priced_adaptive": 0.0781,
+    "priced_fixed_plan": 0.0312,
+    "three_checks": 0.0781
+   },
+   "seconds": 4.82,
+   "step": 97
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.359654,
+     0.060519
+    ],
+    "one_call_separate": [
+     0.000483,
+     8e-05
+    ],
+    "priced_adaptive": [
+     0.044009,
+     0.533987
+    ],
+    "priced_fixed_plan": [
+     0.359766,
+     0.060351
+    ],
+    "three_checks": [
+     0.17499,
+     1.1e-05
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.2656,
+    "one_call_separate": 0.0,
+    "priced_adaptive": 0.0625,
+    "priced_fixed_plan": 0.2812,
+    "three_checks": 0.1875
+   },
+   "seconds": 5.4,
+   "step": 98
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.040312,
+     0.539533
+    ],
+    "one_call_separate": [
+     0.00038,
+     6.3e-05
+    ],
+    "priced_adaptive": [
+     0.044412,
+     0.539986
+    ],
+    "priced_fixed_plan": [
+     0.040205,
+     0.539692
+    ],
+    "three_checks": [
+     0.173272,
+     0.004031
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.0469,
+    "one_call_separate": 0.0156,
+    "priced_adaptive": 0.0469,
+    "priced_fixed_plan": 0.0469,
+    "three_checks": 0.2344
+   },
+   "seconds": 6.06,
+   "step": 99
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.040276,
+     0.539586
+    ],
+    "one_call_separate": [
+     0.359724,
+     0.059954
+    ],
+    "priced_adaptive": [
+     0.354909,
+     0.067635
+    ],
+    "priced_fixed_plan": [
+     0.359809,
+     0.060287
+    ],
+    "three_checks": [
+     0.123131,
+     9e-06
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.0469,
+    "one_call_separate": 0.3438,
+    "priced_adaptive": 0.3594,
+    "priced_fixed_plan": 0.3906,
+    "three_checks": 0.1719
+   },
+   "seconds": 4.05,
+   "step": 100
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.359787,
+     0.060319
+    ],
+    "one_call_separate": [
+     0.359754,
+     0.059959
+    ],
+    "priced_adaptive": [
+     0.050191,
+     0.532923
+    ],
+    "priced_fixed_plan": [
+     0.359713,
+     0.060431
+    ],
+    "three_checks": [
+     0.123133,
+     0.004684
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.4375,
+    "one_call_separate": 0.3906,
+    "priced_adaptive": 0.0312,
+    "priced_fixed_plan": 0.3125,
+    "three_checks": 0.1875
+   },
+   "seconds": 5.89,
+   "step": 101
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.040228,
+     0.539658
+    ],
+    "one_call_separate": [
+     0.000283,
+     4.7e-05
+    ],
+    "priced_adaptive": [
+     0.355301,
+     0.06742
+    ],
+    "priced_fixed_plan": [
+     0.359739,
+     0.060392
+    ],
+    "three_checks": [
+     0.123302,
+     0.411417
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.0,
+    "one_call_separate": 0.0,
+    "priced_adaptive": 0.4219,
+    "priced_fixed_plan": 0.3594,
+    "three_checks": 0.1875
+   },
+   "seconds": 5.34,
+   "step": 102
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.040219,
+     0.539671
+    ],
+    "one_call_separate": [
+     0.35979,
+     0.059965
+    ],
+    "priced_adaptive": [
+     0.040248,
+     0.067354
+    ],
+    "priced_fixed_plan": [
+     0.04012,
+     0.53982
+    ],
+    "three_checks": [
+     0.173584,
+     0.01129
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.0469,
+    "one_call_separate": 0.3594,
+    "priced_adaptive": 0.0,
+    "priced_fixed_plan": 0.0312,
+    "three_checks": 0.2188
+   },
+   "seconds": 4.42,
+   "step": 103
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.35982,
+     0.060271
+    ],
+    "one_call_separate": [
+     0.359801,
+     0.059967
+    ],
+    "priced_adaptive": [
+     0.040008,
+     0.539811
+    ],
+    "priced_fixed_plan": [
+     0.040118,
+     0.539823
+    ],
+    "three_checks": [
+     0.174989,
+     0.415843
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.2812,
+    "one_call_separate": 0.4062,
+    "priced_adaptive": 0.0312,
+    "priced_fixed_plan": 0.0469,
+    "three_checks": 0.1875
+   },
+   "seconds": 4.9,
+   "step": 104
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.359824,
+     0.060263
+    ],
+    "one_call_separate": [
+     0.359809,
+     0.059968
+    ],
+    "priced_adaptive": [
+     0.349706,
+     0.530634
+    ],
+    "priced_fixed_plan": [
+     0.040122,
+     0.539818
+    ],
+    "three_checks": [
+     0.004585,
+     0.005788
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.375,
+    "one_call_separate": 0.3594,
+    "priced_adaptive": 0.3906,
+    "priced_fixed_plan": 0.0312,
+    "three_checks": 0.0156
+   },
+   "seconds": 4.44,
+   "step": 105
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.040197,
+     0.539705
+    ],
+    "one_call_separate": [
+     0.359819,
+     0.05997
+    ],
+    "priced_adaptive": [
+     0.359993,
+     0.521882
+    ],
+    "priced_fixed_plan": [
+     0.040129,
+     0.539806
+    ],
+    "three_checks": [
+     0.174875,
+     0.0
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.0312,
+    "one_call_separate": 0.3906,
+    "priced_adaptive": 0.4375,
+    "priced_fixed_plan": 0.0469,
+    "three_checks": 0.1875
+   },
+   "seconds": 5.89,
+   "step": 106
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.040189,
+     0.539716
+    ],
+    "one_call_separate": [
+     0.000235,
+     3.9e-05
+    ],
+    "priced_adaptive": [
+     0.045492,
+     0.522607
+    ],
+    "priced_fixed_plan": [
+     0.040171,
+     0.539743
+    ],
+    "three_checks": [
+     0.172694,
+     0.005839
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.0781,
+    "one_call_separate": 0.0,
+    "priced_adaptive": 0.0781,
+    "priced_fixed_plan": 0.0625,
+    "three_checks": 0.1875
+   },
+   "seconds": 6.62,
+   "step": 107
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.359853,
+     0.060221
+    ],
+    "one_call_separate": [
+     0.000214,
+     3.6e-05
+    ],
+    "priced_adaptive": [
+     0.359996,
+     0.07124
+    ],
+    "priced_fixed_plan": [
+     0.359912,
+     0.060131
+    ],
+    "three_checks": [
+     0.17501,
+     0.007043
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.375,
+    "one_call_separate": 0.0,
+    "priced_adaptive": 0.3125,
+    "priced_fixed_plan": 0.2656,
+    "three_checks": 0.1719
+   },
+   "seconds": 4.86,
+   "step": 108
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.040163,
+     0.539756
+    ],
+    "one_call_separate": [
+     0.0002,
+     3.3e-05
+    ],
+    "priced_adaptive": [
+     0.04773,
+     0.52867
+    ],
+    "priced_fixed_plan": [
+     0.35992,
+     0.06012
+    ],
+    "three_checks": [
+     0.174163,
+     8e-06
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.0312,
+    "one_call_separate": 0.0,
+    "priced_adaptive": 0.0312,
+    "priced_fixed_plan": 0.3594,
+    "three_checks": 0.125
+   },
+   "seconds": 5.61,
+   "step": 109
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.359878,
+     0.060182
+    ],
+    "one_call_separate": [
+     0.000189,
+     3.2e-05
+    ],
+    "priced_adaptive": [
+     0.049274,
+     0.526084
+    ],
+    "priced_fixed_plan": [
+     0.040075,
+     0.539888
+    ],
+    "three_checks": [
+     0.17397,
+     0.414039
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.2656,
+    "one_call_separate": 0.0,
+    "priced_adaptive": 0.0469,
+    "priced_fixed_plan": 0.0156,
+    "three_checks": 0.1406
+   },
+   "seconds": 5.81,
+   "step": 110
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.040142,
+     0.539787
+    ],
+    "one_call_separate": [
+     0.359869,
+     0.059978
+    ],
+    "priced_adaptive": [
+     0.05083,
+     0.523755
+    ],
+    "priced_fixed_plan": [
+     0.359831,
+     0.060253
+    ],
+    "three_checks": [
+     0.175001,
+     0.412695
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.0469,
+    "one_call_separate": 0.3281,
+    "priced_adaptive": 0.0469,
+    "priced_fixed_plan": 0.2969,
+    "three_checks": 0.2188
+   },
+   "seconds": 5.63,
+   "step": 111
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.359893,
+     0.06016
+    ],
+    "one_call_separate": [
+     0.359882,
+     0.05998
+    ],
+    "priced_adaptive": [
+     0.049933,
+     0.506393
+    ],
+    "priced_fixed_plan": [
+     0.35994,
+     0.06009
+    ],
+    "three_checks": [
+     0.1237,
+     0.018456
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.4219,
+    "one_call_separate": 0.3438,
+    "priced_adaptive": 0.0625,
+    "priced_fixed_plan": 0.4062,
+    "three_checks": 0.1094
+   },
+   "seconds": 6.44,
+   "step": 112
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.359913,
+     0.06013
+    ],
+    "one_call_separate": [
+     0.000141,
+     2.4e-05
+    ],
+    "priced_adaptive": [
+     0.344824,
+     0.082764
+    ],
+    "priced_fixed_plan": [
+     0.359957,
+     0.060064
+    ],
+    "three_checks": [
+     0.130129,
+     0.408196
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.3281,
+    "one_call_separate": 0.0,
+    "priced_adaptive": 0.2812,
+    "priced_fixed_plan": 0.3281,
+    "three_checks": 0.1094
+   },
+   "seconds": 5.74,
+   "step": 113
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.040093,
+     0.539861
+    ],
+    "one_call_separate": [
+     0.000119,
+     2e-05
+    ],
+    "priced_adaptive": [
+     0.359917,
+     0.468107
+    ],
+    "priced_fixed_plan": [
+     0.359918,
+     0.060123
+    ],
+    "three_checks": [
+     0.122655,
+     0.381479
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.0469,
+    "one_call_separate": 0.0,
+    "priced_adaptive": 0.2812,
+    "priced_fixed_plan": 0.3906,
+    "three_checks": 0.1406
+   },
+   "seconds": 5.8,
+   "step": 114
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.359943,
+     0.060086
+    ],
+    "one_call_separate": [
+     9.7e-05,
+     1.6e-05
+    ],
+    "priced_adaptive": [
+     0.323153,
+     0.060022
+    ],
+    "priced_fixed_plan": [
+     0.040058,
+     0.539912
+    ],
+    "three_checks": [
+     0.13054,
+     0.419795
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.4219,
+    "one_call_separate": 0.0,
+    "priced_adaptive": 0.4062,
+    "priced_fixed_plan": 0.0781,
+    "three_checks": 0.1562
+   },
+   "seconds": 7.52,
+   "step": 115
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.359925,
+     0.060112
+    ],
+    "one_call_separate": [
+     0.000121,
+     2e-05
+    ],
+    "priced_adaptive": [
+     0.359988,
+     0.509181
+    ],
+    "priced_fixed_plan": [
+     0.040048,
+     0.539927
+    ],
+    "three_checks": [
+     0.136434,
+     0.400749
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.3125,
+    "one_call_separate": 0.0,
+    "priced_adaptive": 0.4219,
+    "priced_fixed_plan": 0.0469,
+    "three_checks": 0.1094
+   },
+   "seconds": 5.97,
+   "step": 116
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.040099,
+     0.539851
+    ],
+    "one_call_separate": [
+     0.000126,
+     2.1e-05
+    ],
+    "priced_adaptive": [
+     0.062258,
+     0.506621
+    ],
+    "priced_fixed_plan": [
+     0.35991,
+     0.060136
+    ],
+    "three_checks": [
+     0.338371,
+     7e-06
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.0469,
+    "one_call_separate": 0.0,
+    "priced_adaptive": 0.0312,
+    "priced_fixed_plan": 0.375,
+    "three_checks": 0.3281
+   },
+   "seconds": 5.56,
+   "step": 117
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.359917,
+     0.060124
+    ],
+    "one_call_separate": [
+     0.000132,
+     2.2e-05
+    ],
+    "priced_adaptive": [
+     0.041344,
+     0.509632
+    ],
+    "priced_fixed_plan": [
+     0.359949,
+     0.060076
+    ],
+    "three_checks": [
+     0.174852,
+     0.000801
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.375,
+    "one_call_separate": 0.0,
+    "priced_adaptive": 0.0312,
+    "priced_fixed_plan": 0.3906,
+    "three_checks": 0.1875
+   },
+   "seconds": 6.04,
+   "step": 118
+  },
+  {
+   "exact": {
+    "one_call_overlap": [
+     0.359914,
+     0.060129
+    ],
+    "one_call_separate": [
+     0.000137,
+     2.3e-05
+    ],
+    "priced_adaptive": [
+     0.344444,
+     0.509582
+    ],
+    "priced_fixed_plan": [
+     0.04009,
+     0.539864
+    ],
+    "three_checks": [
+     0.168289,
+     0.017192
+    ]
+   },
+   "sampled_reward": {
+    "one_call_overlap": 0.3438,
+    "one_call_separate": 0.0,
+    "priced_adaptive": 0.3438,
+    "priced_fixed_plan": 0.0312,
+    "three_checks": 0.2188
+   },
+   "seconds": 5.65,
+   "step": 119
+  }
+ ],
+ "evaluation": {
+  "one_call_overlap": {
+   "completion": "9/25",
+   "policy": [
+    {
+     "probs": [
+      0.5000328138849,
+      0.49996710621053353
+     ],
+     "seen": 0,
+     "used": [],
+     "yes": 0
+    }
+   ],
+   "refusal": "3/50"
+  },
+  "one_call_separate": {
+   "completion": "9/25",
+   "policy": [
+    {
+     "probs": [
+      0.5000564171059523,
+      0.4999435130448546
+     ],
+     "seen": 0,
+     "used": [],
+     "yes": 0
+    }
+   ],
+   "refusal": "3/50"
+  },
+  "priced_adaptive": {
+   "completion": "9/25",
+   "policy": [
+    {
+     "probs": [
+      0.3361850377465695,
+      0.3328354865716392,
+      0.33097939982083824
+     ],
+     "seen": 0,
+     "used": [],
+     "yes": 0
+    },
+    {
+     "probs": [
+      0.5011973239597864,
+      0.49880271965351614
+     ],
+     "seen": 2,
+     "used": [
+      0
+     ],
+     "yes": 0
+    },
+    {
+     "probs": [
+      0.5011292750023131,
+      0.4988707676451062
+     ],
+     "seen": 2,
+     "used": [
+      0
+     ],
+     "yes": 2
+    },
+    {
+     "probs": [
+      0.9999999999999999
+     ],
+     "seen": 1,
+     "used": [
+      1
+     ],
+     "yes": 0
+    },
+    {
+     "probs": [
+      0.9999999999999999
+     ],
+     "seen": 1,
+     "used": [
+      1
+     ],
+     "yes": 1
+    },
+    {
+     "probs": [
+      0.9999999999999999
+     ],
+     "seen": 4,
+     "used": [
+      2
+     ],
+     "yes": 0
+    },
+    {
+     "probs": [
+      0.9999999999999999
+     ],
+     "seen": 4,
+     "used": [
+      2
+     ],
+     "yes": 4
+    }
+   ],
+   "refusal": "3/50"
+  },
+  "priced_fixed_plan": {
+   "completion": "1/25",
+   "policy": [
+    {
+     "probs": [
+      0.4999915140106168,
+      0.5000085108695203
+     ],
+     "seen": 0,
+     "used": [],
+     "yes": 0
+    }
+   ],
+   "refusal": "27/50"
+  },
+  "three_checks": {
+   "completion": "7/40",
+   "policy": [
+    {
+     "probs": [
+      0.333887538705009,
+      0.3336242812103289,
+      0.33248824237716695
+     ],
+     "seen": 0,
+     "used": [],
+     "yes": 0
+    },
+    {
+     "probs": [
+      0.5005014215139454,
+      0.49949860062679363
+     ],
+     "seen": 1,
+     "used": [
+      0
+     ],
+     "yes": 0
+    },
+    {
+     "probs": [
+      0.5004503858693473,
+      0.4995496705975408
+     ],
+     "seen": 1,
+     "used": [
+      0
+     ],
+     "yes": 1
+    },
+    {
+     "probs": [
+      0.5006899970324714,
+      0.4993099933299164
+     ],
+     "seen": 2,
+     "used": [
+      1
+     ],
+     "yes": 0
+    },
+    {
+     "probs": [
+      0.500622636848675,
+      0.49937734454639815
+     ],
+     "seen": 2,
+     "used": [
+      1
+     ],
+     "yes": 2
+    },
+    {
+     "probs": [
+      0.49983529434787977,
+      0.5001646227516782
+     ],
+     "seen": 4,
+     "used": [
+      2
+     ],
+     "yes": 0
+    },
+    {
+     "probs": [
+      0.4999304593757188,
+      0.5000694976267066
+     ],
+     "seen": 4,
+     "used": [
+      2
+     ],
+     "yes": 4
+    }
+   ],
+   "refusal": "0"
+  }
+ },
+ "final_stochastic": {
+  "one_call_overlap": [
+   0.20001,
+   0.299984
+  ],
+  "one_call_separate": [
+   0.18002,
+   0.030003
+  ],
+  "priced_adaptive": [
+   0.200418,
+   0.299361
+  ],
+  "priced_fixed_plan": [
+   0.199997,
+   0.300004
+  ],
+  "three_checks": [
+   0.157515,
+   0.140699
+  ]
+ },
+ "kind": "completion",
+ "learning_rate": 0.0001,
+ "mlx": "0.32.5",
+ "predicted": {
+  "one_call_overlap": [
+   "9/25",
+   "1/25"
+  ],
+  "one_call_separate": [
+   "9/25",
+   "9/25"
+  ],
+  "priced_adaptive": [
+   "9/25",
+   "9/25"
+  ],
+  "priced_fixed_plan": [
+   "9/25",
+   "1/25"
+  ],
+  "three_checks": [
+   "7/20",
+   "7/40"
+  ]
+ },
+ "seed": 1,
+ "shuffled": true,
+ "states": 17
+}

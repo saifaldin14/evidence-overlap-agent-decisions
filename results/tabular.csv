@@ -1,0 +1,6 @@
+Interface,$n$,Exact $>0$,Exact,Trained,$|$Trained$|>1$,Max other,Shortfall
+"One call, overlap",100,2,0.17,0.17,2,0.000,0.0
+"One call, separate",100,0,0.00,0.00,0,0.000,0.0
+"Priced, adaptive",100,0,0.00,0.00,0,0.000,0.0
+"Priced, fixed plan",100,2,0.17,0.17,2,0.000,0.0
+Three checks,100,0,0.00,-0.01,2,0.030,0.1

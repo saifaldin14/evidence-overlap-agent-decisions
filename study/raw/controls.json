@@ -1,0 +1,98 @@
+[
+  {
+    "case": 0,
+    "domain": "calendar",
+    "matching_first": true,
+    "slots": 1
+  },
+  {
+    "case": 600,
+    "domain": "calendar",
+    "matching_first": true,
+    "slots": 2
+  },
+  {
+    "case": 700,
+    "domain": "calendar",
+    "matching_first": true,
+    "slots": 1
+  },
+  {
+    "case": 800,
+    "domain": "calendar",
+    "matching_first": true,
+    "slots": 4
+  },
+  {
+    "case": 900,
+    "domain": "calendar",
+    "matching_first": true,
+    "slots": 6
+  },
+  {
+    "alternative": [
+      true,
+      0.0
+    ],
+    "case": 1,
+    "choices": 58,
+    "domain": "shopping",
+    "extra": [
+      false,
+      1.0
+    ],
+    "gold": [
+      true,
+      1.0
+    ],
+    "level": 1,
+    "missing": [
+      false,
+      0.0
+    ]
+  },
+  {
+    "alternative": [
+      true,
+      0.0
+    ],
+    "case": 1,
+    "choices": 630,
+    "domain": "shopping",
+    "extra": [
+      false,
+      1.0
+    ],
+    "gold": [
+      true,
+      1.0
+    ],
+    "level": 2,
+    "missing": [
+      false,
+      0.0
+    ]
+  },
+  {
+    "alternative": [
+      true,
+      0.0
+    ],
+    "case": 1,
+    "choices": 84,
+    "domain": "shopping",
+    "extra": [
+      false,
+      0.0
+    ],
+    "gold": [
+      false,
+      1.0
+    ],
+    "level": 3,
+    "missing": [
+      false,
+      0.0
+    ]
+  }
+]

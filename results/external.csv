@@ -1,0 +1,9 @@
+Domain,Reads,Cases,Fixed,Random,Entropy,Flat,Resolve,Positive,Different
+Calendar,0,810,0,0,0,0,0,0,0
+Calendar,1,810,421,416,398,421,421,421,0
+Calendar,2,810,513,522,513,530,530,530,0
+Calendar,3,810,568,568,568,568,568,568,0
+Shopping,0,85,0,0,0,0,0,0,0
+Shopping,1,85,40,38,40,40,39,39,0
+Shopping,2,85,63,57,63,71,69,69,0
+Shopping,3,85,73,73,73,73,73,73,0

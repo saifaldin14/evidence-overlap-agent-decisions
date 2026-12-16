@@ -1,0 +1,62 @@
+{
+  "add_coupon_to_cart.py": {
+    "sha256": "a4841af22fa2d38dc553b61b06b9afb0c62cc34314f701d31932ca81410d4d8a",
+    "url": "https://raw.githubusercontent.com/QwenLM/Qwen-Agent/31a4d36d123688581a9e9744427272b33ce940e0/benchmark/deepplanning/shoppingplanning/tools/add_coupon_to_cart.py"
+  },
+  "add_product_to_cart.py": {
+    "sha256": "c53eb94123cb354ec64396edbadfd357005038cca4a629fec18f5efc5bdef68d",
+    "url": "https://raw.githubusercontent.com/QwenLM/Qwen-Agent/31a4d36d123688581a9e9744427272b33ce940e0/benchmark/deepplanning/shoppingplanning/tools/add_product_to_cart.py"
+  },
+  "base_shopping_tool.py": {
+    "sha256": "4f146fb387a853eaa0a0ba0ba364dfbb76ca53f0996c8ef046b921500bbc2352",
+    "url": "https://raw.githubusercontent.com/QwenLM/Qwen-Agent/31a4d36d123688581a9e9744427272b33ce940e0/benchmark/deepplanning/shoppingplanning/tools/base_shopping_tool.py"
+  },
+  "calculate_transport_time_tool.py": {
+    "sha256": "b9c9aa0c0983ce080935684325a231bcd4444005144391938c8dc2150c282c0d",
+    "url": "https://raw.githubusercontent.com/QwenLM/Qwen-Agent/31a4d36d123688581a9e9744427272b33ce940e0/benchmark/deepplanning/shoppingplanning/tools/calculate_transport_time_tool.py"
+  },
+  "calendar.json": {
+    "sha256": "3f34ff275b22202e16f750560f39805860378ba30f4e15cd80cf37986bcd484d",
+    "url": "https://raw.githubusercontent.com/google-deepmind/natural-plan/ca76db336072ff8931db43bc1ca8d381038cf073/data/calendar_scheduling.json"
+  },
+  "evaluate_calendar_scheduling.py": {
+    "sha256": "94ac5d86ef051fd54cb3eb765dd3f82900cc2f047a6484c245566d555c7581ea",
+    "url": "https://raw.githubusercontent.com/google-deepmind/natural-plan/ca76db336072ff8931db43bc1ca8d381038cf073/evaluate_calendar_scheduling.py"
+  },
+  "evaluation_pipeline.py": {
+    "sha256": "6dd5dc23b10c48c60fcb40d5e554c1b87ba31a4161f62a1409fa80ef1be84441",
+    "url": "https://raw.githubusercontent.com/QwenLM/Qwen-Agent/31a4d36d123688581a9e9744427272b33ce940e0/benchmark/deepplanning/shoppingplanning/evaluation/evaluation_pipeline.py"
+  },
+  "natural-license": {
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "url": "https://raw.githubusercontent.com/google-deepmind/natural-plan/ca76db336072ff8931db43bc1ca8d381038cf073/LICENSE"
+  },
+  "natural-notice": {
+    "sha256": "95d26199c4ceb1db5fdaf0242d17c20561f46070c25b058d0ca6a6dfe9ddab8d",
+    "url": "https://raw.githubusercontent.com/google-deepmind/natural-plan/ca76db336072ff8931db43bc1ca8d381038cf073/README.md"
+  },
+  "shop1.gz": {
+    "sha256": "632a3b5d0db1fa0717474b9361b2d7102aeb7e1f00c32cb842f012ff7adf8000",
+    "url": "https://huggingface.co/datasets/Qwen/DeepPlanning/resolve/213876cce679f993a476d01042e13d111c0e3648/database_level1.tar.gz"
+  },
+  "shop2.gz": {
+    "sha256": "58b65bff1f5e9eefb580b02202ef1394a87f8d82466a7aff5e1329a812e16d55",
+    "url": "https://huggingface.co/datasets/Qwen/DeepPlanning/resolve/213876cce679f993a476d01042e13d111c0e3648/database_level2.tar.gz"
+  },
+  "shop3.gz": {
+    "sha256": "eff61a838f55fad677499adc77405b480d08de87b97b409737b67e0abce610e7",
+    "url": "https://huggingface.co/datasets/Qwen/DeepPlanning/resolve/213876cce679f993a476d01042e13d111c0e3648/database_level3.tar.gz"
+  },
+  "shopping-license": {
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "url": "https://raw.githubusercontent.com/QwenLM/Qwen-Agent/31a4d36d123688581a9e9744427272b33ce940e0/LICENSE"
+  },
+  "shopping-notice": {
+    "sha256": "dbb6bb775c4784cfb2f67e7aa86a7e8948df5534098b833129b7ff41f3813d22",
+    "url": "https://raw.githubusercontent.com/QwenLM/Qwen-Agent/31a4d36d123688581a9e9744427272b33ce940e0/benchmark/deepplanning/shoppingplanning/README.md"
+  },
+  "shopping_tool_schema.json": {
+    "sha256": "498435629a7ef9d50fbcd23bfc110af76c206a392981ad27c224b9c6c3ad5e69",
+    "url": "https://raw.githubusercontent.com/QwenLM/Qwen-Agent/31a4d36d123688581a9e9744427272b33ce940e0/benchmark/deepplanning/shoppingplanning/tools/shopping_tool_schema.json"
+  }
+}

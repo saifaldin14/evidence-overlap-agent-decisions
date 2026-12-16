@@ -1,0 +1,5 @@
+Runs,$n$,At own optimum,Answer-dependent,Mean spread
+"fixed order, completion",3,12/15,0/12,0.7647
+"fixed order, resolution",3,5/15,0/12,0.7583
+"random order, completion",3,9/15,2/12,0.0004
+"random order, resolution",3,8/15,3/12,0.0021

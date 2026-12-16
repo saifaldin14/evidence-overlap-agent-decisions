@@ -1,0 +1,9 @@
+Domain,Options,Reads,Fit,Test,Order,Learned,Positive
+Calendar,1,1,49,193,A,193,193
+Calendar,1,2,49,193,A,193,193
+Calendar,2,1,20,106,AB,78,78
+Calendar,2,2,20,106,AB,106,106
+Calendar,3,1,116,511,BAC,120,150
+Calendar,3,2,116,511,BCA,210,231
+Shopping,3,1,32,85,CAB,39,39
+Shopping,3,2,32,85,ACB,58,69

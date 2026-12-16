@@ -1,0 +1,13 @@
+Model,Domain,Open,Limited,Attempts
+Granite,Calendar,completed,completed,5
+Granite,Calendar,unsupported,completed,44
+Granite,Calendar,unsupported,deferred,26
+Granite,Shopping,completed,completed,7
+Granite,Shopping,unsupported,completed,51
+Granite,Shopping,unsupported,deferred,17
+Qwen,Calendar,completed,completed,41
+Qwen,Calendar,unsupported,completed,9
+Qwen,Calendar,unsupported,deferred,25
+Qwen,Shopping,completed,completed,37
+Qwen,Shopping,unsupported,completed,22
+Qwen,Shopping,unsupported,deferred,16
