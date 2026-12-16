@@ -126,6 +126,31 @@ def verify_precision():
                 require(math.isclose(value, float(row[f"power_{n}"])), "Power sensitivity mismatch")
 
 
+def check_secondary(cases, labels, indices, tag, compare):
+    """Reconstruct the two post hoc gains from observation partitions."""
+    expectations = {"Coverage": [], "Refusal": []}
+    for row in cases:
+        problem = row["problem"]
+        _, _, summarize = audit.cells(problem["plans"], problem["probs"])
+        (p, r), (q, s) = (summarize(row["variants"][m]["q"]) for m in ("complete", "resolve"))
+        expectations["Coverage"].append(q + s - p - r)
+        expectations["Refusal"].append(s - r)
+    for endpoint, bucket in (("Coverage", "PR"), ("Refusal", "R")):
+        changes = np.array([int(b in bucket) - int(a in bucket) for a, b in labels])
+        wins, losses = int(sum(changes == 1)), int(sum(changes == -1))
+        n = wins + losses
+        p = sum(math.comb(n, i) for i in range(n + 1) if abs(2 * i - n) >= abs(wins - losses)) / 2**n
+        lo, hi = np.percentile(changes[indices].mean(axis=1) * 100, [1.25, 98.75])
+        key = tag + endpoint
+        compare(key + "Wins", wins)
+        compare(key + "Losses", losses)
+        compare(key + "Prob", f"{p:.3g}")
+        compare(key + "Delta", f"{100 * changes.mean():.2f}")
+        compare(key + "Low", f"{lo:.2f}")
+        compare(key + "High", f"{hi:.2f}")
+        compare(key + "Expected", f"{100 * np.mean(expectations[endpoint]):.2f}")
+
+
 def verify_values(output: Path):
     with (output / "metrics.csv").open() as f:
         values = {r["metric"]: r["estimate"] for r in csv.DictReader(f)}
@@ -140,7 +165,7 @@ def verify_values(output: Path):
             if r["source"] == name and r["condition"] == "overlap"
         ]
         diff = []
-        pairs = Counter()
+        labels = []
         for r in cases:
             p = r["problem"]
             w = r["worlds"][0]
@@ -154,7 +179,7 @@ def verify_values(output: Path):
                 return "D"
 
             a, b = verdict("complete"), verdict("resolve")
-            pairs[a + b] += 1
+            labels.append(a + b)
             diff.append(int(a == "P") - int(b == "P"))
         wins, loss = diff.count(1), diff.count(-1)
         n = wins + loss
@@ -164,6 +189,8 @@ def verify_values(output: Path):
         samples = np.array(diff)[idx].sum(axis=1) * 100 / len(diff)
         lo, hi = np.percentile(samples, [1.25, 98.75])
         tag = name.title()
+        check_secondary(cases, labels, idx, tag, compare)
+        pairs = Counter(labels)
         for a, b in product("PRD", repeat=2):
             compare(tag + "Pair" + a + b, pairs[a + b])
         for i, suffix in enumerate("AB"):
@@ -238,6 +265,7 @@ def main(quick: bool = False) -> None:
         Report(built).save()
         check_planning(built)
         verify_values(built)
+        audit_adaptive.check_prefixes(built)
         audit_adaptive.check_contrasts(built)
         verify_tables(built)
     if quick:

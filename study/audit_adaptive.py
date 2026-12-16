@@ -4,7 +4,9 @@ import csv
 import json
 from collections import Counter
 from fractions import Fraction
+from functools import reduce as fold
 from itertools import product
+from operator import or_
 from pathlib import Path
 
 import agent_tasks as A
@@ -13,6 +15,51 @@ from environments import ENVIRONMENTS, build
 from frontier import RAW, records, require
 
 FOLDER = RAW / "adaptive"
+
+
+def check_prefixes(folder: Path) -> None:
+    """Intersect complete plans instead of searching over candidate first calls."""
+    with (folder / "prefix.csv").open() as f:
+        entries = list(csv.DictReader(f))
+    by_id = {int(e["Index"]): e for e in entries}
+    require(len(by_id) == len(entries), "Repeated two-set case")
+    counts = Counter()
+    for i, r in enumerate(records(FOLDER / "census.jsonl")):
+        queries = r["queries"]
+        masks = {}
+        for bits in product((0, 1), repeat=len(queries)):
+            used = frozenset(j for j, present in enumerate(bits) if present)
+            if sum(queries[j][1] for j in used) <= r["budget"]:
+                masks[used] = fold(or_, (queries[j][0] for j in used), 0)
+        maximal = {
+            a for a in masks.values() if not any(a != b and a | b == b for b in masks.values())
+        }
+        status = r["status"]
+        if len(maximal) == 2:
+            entry = by_id.pop(i)
+            a, b = sorted(maximal)
+            require((int(entry["A"]), int(entry["B"])) == (a, b), f"Wrong maxima at {i}")
+            left = [s for s, m in masks.items() if m == a]
+            right = [s for s, m in masks.items() if m == b]
+            feasible = any(masks[x & y] == a & b for x in left for y in right)
+            status = "aligned" if feasible else "conflict"
+            require(entry["Final"] == status and entry["Frozen"] == r["status"], f"Class at {i}")
+            if feasible:
+                text = entry["Prefix"]
+                pre = frozenset() if text == "empty" else frozenset(map(int, text.split()))
+                require(
+                    masks[pre] == a & b and any(pre <= x & y for x in left for y in right),
+                    f"Invalid prefix at {i}",
+                )
+            else:
+                require(entry["Prefix"] == "none", f"Spurious prefix at {i}")
+        counts[r["family"], status] += 1
+    require(not by_id, "Extra two-set records")
+    with (folder / "census.csv").open() as f:
+        for row in csv.DictReader(f):
+            for label in ("Aligned", "Conflict", "Open"):
+                require(int(row[label]) == counts[row["Menus"].lower(), label.lower()], label)
+    print("Verified shared prefixes and final census totals", len(entries))
 
 
 def census():
@@ -150,8 +197,12 @@ def check_contrasts(folder: Path) -> None:
                     greedy.append(Fraction(entry["completion"]))
                     if order == "fixed":
                         fields = ("completion", "refusal") if kind == "resolution" else ("completion",)
-                        hits = tuple(sum(Fraction(e[k]) for k in fields) == best for e in (base, entry))
+                        scores = [sum(Fraction(e[k]) for k in fields) for e in (base, entry)]
+                        hits = tuple(s == best for s in scores)
                         transitions[hits] += 1
+                        if name == "one_call_overlap" and kind == "resolution":
+                            change = 100 * (scores[0] - scores[1])
+                            require(change == Fraction(metrics["OverlapRewardLoss"]), "Regression size")
                 expected = [greedy[0] - greedy[1], rates[0] - rates[2], *rates]
                 greedy_sum += expected[0]
                 weighted_sum += expected[1]

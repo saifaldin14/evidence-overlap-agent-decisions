@@ -75,8 +75,7 @@ def dots(report):
     report.table("fig_dots_blind", "x & y", "rr", blind)
 
 
-def census(report):
-    rows = list(records(FOLDER / "census.jsonl"))
+def census(report, rows):
     tools = []
     for m in range(1, 7):
         row = [m]
@@ -91,12 +90,11 @@ def census(report):
     priced = []
     for b in range(1, 7):
         sub = [r for r in rows if r["family"] == "priced" and r["budget"] == b]
-        c = Counter((r["status"], r["reason"]) for r in sub)
-        share = [100 * c[k] / len(sub) for k in (("aligned", "separation"), ("aligned", "hub"))]
-        conflict = 100 * sum(v for (s, _), v in c.items() if s == "conflict") / len(sub)
-        opened = 100 * sum(v for (s, _), v in c.items() if s == "open") / len(sub)
-        priced.append([b, len(sub)] + [f"{x:.1f}" for x in (*share, conflict, opened)])
-    report.table("fig_priced", "Budget & n & Separate & Addable & Conflict & Open", "rrrrrr", priced)
+        c = Counter(r["status"] for r in sub)
+        separate = sum(r["reason"] == "separation" for r in sub)
+        counts = (separate, c["aligned"] - separate, c["conflict"], c["open"])
+        priced.append([b, len(sub)] + [f"{100 * x / len(sub):.2f}" for x in counts])
+    report.table("fig_priced", "Budget & n & Separate & Shared & Conflict & Open", "rrrrrr", priced)
     peak = max(tools, key=lambda r: float(r[2]))
     report.numbers["CensusPeakTwoTools"] = peak[0]
     report.numbers["CensusPeakTwoShare"] = peak[2]
@@ -202,9 +200,9 @@ def curves(report):
         report.numbers[f"OptR{'ABCDE'[j]}"] = pp(low)
 
 
-def save(report):
+def save(report, classified):
     dots(report)
-    census(report)
+    census(report, classified)
     bounds(report)
     layers(report)
     curves(report)

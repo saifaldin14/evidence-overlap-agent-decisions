@@ -44,6 +44,48 @@ def all_trees(menu, task, probs, used=0, seen=0, yes=0, left=None):
 
 
 class AdaptiveTests(unittest.TestCase):
+    def test_shared_prefix_requires_both_maximal_continuations(self):
+        from prefix import shared_prefix
+
+        blocked = Menu(((1, 2), (2, 1), (5, 3), (10, 3)), 5, 4)
+        self.assertIsNone(shared_prefix(blocked))
+        # Two separate shared reads are affordable before either exclusive read.
+        multi = Menu(((1, 1), (2, 1), (4, 3), (8, 3)), 5, 4)
+        self.assertEqual(shared_prefix(multi), (0, 1))
+        self.assertEqual(shared_prefix(Menu(((1, 1), (2, 1)), 1, 2)), ())
+        with self.assertRaises(ValueError):
+            shared_prefix(Menu(((1, 1), (2, 1), (4, 1)), 1, 3))
+
+    def test_parity_needs_the_whole_intersection(self):
+        from adaptive import solve_joint
+        from prefix import parity_witness
+
+        # Two shared bits and two bits per exclusive block, no hidden fact.
+        menu = Menu(((15, 1), (51, 1)), 1, 6)
+        task, masses = parity_witness(menu, Fraction(2), Fraction(1, 10))
+        for bit in (1, 2):
+            for answer in (0, bit):
+                odd = sum(m for w, m in enumerate(masses) if w & bit == answer and w & 3 in (1, 2))
+                self.assertEqual(odd, Fraction(1, 4))
+        best, top, low, _ = solve_joint(menu, task, masses, Fraction(2))
+        self.assertEqual((best, top, low), (Fraction(19, 20), Fraction(9, 20), Fraction(1, 20)))
+        with self.assertRaises(ValueError):
+            solve_joint(menu, task, masses[:-1], Fraction(2))
+
+    def test_independent_parity_case_for_all_optimal_trees(self):
+        from prefix import parity_task
+
+        menu = Menu(((1, 2), (2, 1), (5, 3), (10, 3)), 5, 4)
+        task = parity_task(menu)
+        self.assertEqual(
+            task, [int(((w ^ (w >> 1)) & 1) + (w >> 2).bit_count() >= 2) for w in range(16)]
+        )
+        prior = [Fraction(v, 10) for v in (4, 4, 9, 1)]
+        pairs = set(all_trees(menu, task, prior))
+        best = max(p + r for p, r in pairs)
+        self.assertEqual({p for p, r in pairs if p + r == best}, {Fraction(6, 125)})
+        self.assertEqual(max(p for p, _ in pairs), Fraction(54, 125))
+
     def test_priced_case_beyond_the_structural_tests(self):
         # Rows are ab, columns cd in binary order; h is the inaccessible bit.
         menu = Menu(((1, 2), (2, 1), (5, 3), (10, 3)), 5, 5)
@@ -54,6 +96,9 @@ class AdaptiveTests(unittest.TestCase):
             entry = table[2 * a + b][2 * c + d]
             task.append({"h": h, "H": 1 - h, "1": 1, "0": 0}[entry])
         prior = [Fraction(x, 10) for x in (7, 5, 1, 1, 5)]
+        for mask in (3, 5, 10):
+            for answer in {w & mask for w in range(32)}:
+                self.assertEqual({v for w, v in enumerate(task) if w & mask == answer}, {0, 1})
         self.assertEqual(classify(menu)["status"], "open")
         pairs = set(all_trees(menu, task, prior))
         best = max(p + r for p, r in pairs)

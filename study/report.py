@@ -81,6 +81,34 @@ def pp(x):
     return f"{100*x:.2f}"
 
 
+def decision_effect(rows: list[dict], endpoint: str) -> dict:
+    """Post hoc paired gain of resolution over completion on the original worlds."""
+    require(endpoint in ("coverage", "refusal"), "Unknown secondary endpoint")
+
+    def outcome(row, method):
+        entry = row["variants"][method]
+        verdict = entry["trials"][0][0]
+        p, r = row["scores"][str(entry["q"])]
+        return (verdict != "D", p + r) if endpoint == "coverage" else (verdict == "R", r)
+
+    changes, expected = [], []
+    for row in rows:
+        a, ea = outcome(row, "complete")
+        b, eb = outcome(row, "resolve")
+        changes.append(b - a)
+        expected.append(eb - ea)
+    wins, losses, prob, low, high = paired(changes)
+    return dict(
+        Wins=wins,
+        Losses=losses,
+        Delta=pp(fmean(changes)),
+        Low=pp(low),
+        High=pp(high),
+        Prob=prob,
+        Expected=pp(fmean(expected)),
+    )
+
+
 class Report:
     def __init__(self, folder):
         folder.mkdir(exist_ok=True, parents=True)
@@ -94,7 +122,7 @@ class Report:
 
     def controlled(self):
         all_cases = list(records(RAW / "worlds.jsonl"))
-        results, main, sensitivity, price = [], [], [], []
+        results, main, sensitivity, price, secondary = [], [], [], [], []
         for s in DESIGN["controlled"]:
             label = NAMES[s]
             for cond in DESIGN["conditions"]:
@@ -120,6 +148,12 @@ class Report:
                 delta = [goal(r, "complete") - goal(r, "resolve") for r in a]
                 counts = decision_counts(a)
                 require(counts["FewerCompleted"] == sum(delta), "Verdict and effect counts differ")
+                for endpoint in ("coverage", "refusal"):
+                    effect = decision_effect(a, endpoint)
+                    secondary.append([label, endpoint, *effect.values()])
+                    prefix = label + endpoint.title()
+                    self.numbers.update({prefix + k: v for k, v in effect.items() if k != "Prob"})
+                    self.numbers[prefix + "Prob"] = f"{effect['Prob']:.3g}"
                 wins, loss, p, low, hi = paired(delta)
                 twins = [goal(r, "complete", 1) - goal(r, "resolve", 1) for r in a]
                 gaps = [
@@ -174,6 +208,12 @@ class Report:
         )
         self.table(
             "paired", "Generator & Wins & Losses & Diff. & Interval & $p$ & Expected", "lrrrrrr", main
+        )
+        self.table(
+            "coverage",
+            "Generator & Endpoint & Wins & Losses & Delta & Low & High & Prob & Expected",
+            "llrrrrrrr",
+            secondary,
         )
         self.table(
             "sensitivity", r"Generator & Menu & $\lambda$ & Conflicts & Mean & Max", "llrrrr", sensitivity
@@ -356,11 +396,11 @@ class Report:
         self.controlled()
         self.transfer()
         self.live()
-        adaptive_report.census(self)
+        classified = adaptive_report.census(self)
         adaptive_report.tabular(self)
         adaptive_report.designed(self)
         adaptive_report.llm(self)
-        figures.save(self)
+        figures.save(self, classified)
         panels()
         rates = threshold()
         self.numbers.update(

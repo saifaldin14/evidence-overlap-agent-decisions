@@ -24,6 +24,25 @@ class Tests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "paired.csv"):
                 verify_tables(actual, expected)
 
+    def test_secondary_contrasts_use_resolution_minus_completion(self):
+        from report import decision_effect
+
+        rows = [
+            {
+                "variants": {
+                    "complete": {"q": 1, "trials": [[a]]},
+                    "resolve": {"q": 2, "trials": [[b]]},
+                },
+                "scores": {"1": [0.4, 0.1], "2": [0.2, 0.5]},
+            }
+            for a, b in ("PD", "DR", "DR", "RR")
+        ]
+        coverage = decision_effect(rows, "coverage")
+        self.assertEqual((coverage["Wins"], coverage["Losses"]), (2, 1))
+        self.assertEqual((coverage["Delta"], coverage["Expected"]), ("25.00", "20.00"))
+        refusal = decision_effect(rows, "refusal")
+        self.assertEqual((refusal["Wins"], refusal["Losses"], refusal["Prob"]), (2, 0, 0.5))
+
     def test_resolutions_can_rise_while_completions_fall(self):
         from report import decision_counts
 

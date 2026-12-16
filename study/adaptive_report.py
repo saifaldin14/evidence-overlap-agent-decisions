@@ -7,8 +7,10 @@ from math import fsum
 from statistics import fmean
 
 from agent_tasks import policy_rates, states
+from adaptive import Menu, maximal_sets
 from environments import Environment, build
 from frontier import RAW, records, require
+from prefix import independent_example, shared_prefix, witness_gap
 
 FOLDER = RAW / "adaptive"
 ORDER = ("one_call_overlap", "one_call_separate", "priced_adaptive", "priced_fixed_plan", "three_checks")
@@ -25,8 +27,48 @@ def pp(x):
     return f"{100 * float(x):.1f}"
 
 
-def census(report):
+def prefix_census(report, rows: list[dict]) -> list[dict]:
+    """Apply the two-set theorem separately from the locally frozen census."""
+    classified, details = [], []
+    weights = (Fraction(1, 4), Fraction(1), Fraction(4))
+    for index, row in enumerate(rows):
+        menu = Menu(tuple(map(tuple, row["queries"])), row["budget"], 5)
+        maxima = maximal_sets(menu)
+        if len(maxima) != 2:
+            classified.append(row)
+            continue
+        a, b = maxima
+        prefix = shared_prefix(menu)
+        aligned = prefix is not None
+        status = "aligned" if aligned else "conflict"
+        require(row["status"] in ("open", status), f"Prefix disagreement at {index}")
+        if aligned:
+            require(row["search_max_loss"] < 1e-9, f"Unexpected prefix loss at {index}")
+        gaps = [str(witness_gap(menu, w, aligned)) for w in weights] if a & b else ["NA"] * 3
+        calls = "none" if prefix is None else " ".join(map(str, prefix)) or "empty"
+        details.append([index, row["family"], a, b, a & b, calls, row["status"], status, *gaps])
+        if row["status"] == "open":
+            if not aligned:
+                report.numbers.update(independent_example(menu))
+            row = {**row, "status": status, "reason": "prefix" if aligned else "parity"}
+        classified.append(row)
+    report.numbers.update(
+        PrefixMenus=len(details),
+        PrefixOverlap=sum(bool(d[4]) for d in details),
+        PrefixChecks=len(weights) * sum(bool(d[4]) for d in details),
+    )
+    report.table(
+        "prefix",
+        "Index & Family & A & B & Shared & Prefix & Frozen & Final & Gap 1/4 & Gap 1 & Gap 4",
+        "rlrrrlllrrr",
+        details,
+    )
+    return classified
+
+
+def census(report) -> list[dict]:
     rows = list(records(FOLDER / "census.jsonl"))
+    classified = prefix_census(report, rows)
     out = []
     for family in ("unit", "priced"):
         sub = [r for r in rows if r["family"] == family]
@@ -34,19 +76,20 @@ def census(report):
         loss = [
             Fraction(v) for r in sub if "construction_loss" in r for v in r["construction_loss"].values()
         ]
-        search = [r["search_max_loss"] for r in sub if r["status"] == "aligned"]
         opened = [r for r in sub if r["status"] == "open"]
+        final = [r for r in classified if r["family"] == family]
+        totals = Counter(r["status"] for r in final)
+        added = Counter(r["reason"] for r in final)
         out.append(
             [
                 family.title(),
                 len(sub),
                 count[("aligned", "separation")],
                 count[("aligned", "hub")],
-                count[("conflict", "majority")],
-                count[("conflict", "hub gadget")],
-                len(opened),
-                pp(min(loss)),
-                f"{max(search):.0e}" if max(search) > 0 else "0",
+                added["prefix"],
+                totals["aligned"],
+                totals["conflict"],
+                totals["open"],
             ]
         )
         tag = family.title()
@@ -60,6 +103,11 @@ def census(report):
                 f"Census{tag}Open": len(opened),
                 f"Census{tag}OpenConflict": sum(r["search_max_loss"] > 1e-9 for r in opened),
                 f"Census{tag}MinLoss": pp(min(loss)),
+                f"Census{tag}Prefix": added["prefix"],
+                f"Census{tag}Parity": added["parity"],
+                f"Census{tag}FinalAligned": totals["aligned"],
+                f"Census{tag}FinalConflict": totals["conflict"],
+                f"Census{tag}FinalOpen": totals["open"],
             }
         )
     report.numbers["CensusHubCrossing"] = sum(
@@ -74,10 +122,11 @@ def census(report):
     )
     report.table(
         "census",
-        "Menus & $n$ & Separate & Addable & Full & Table & Open & Min loss & Max search",
-        "lrrrrrrrr",
+        "Menus & $n$ & Separate & Addable & Prefix & Aligned & Conflict & Open",
+        "lrrrrrrr",
         out,
     )
+    return classified
 
 
 def tabular(report):
@@ -254,6 +303,15 @@ def llm(report):
     out, paired = policy_rows(report, logs, seeds, blind)
     diagnostics(report, logs)
     blind_hits(report, logs, blind)
+    base = logs["base", 1, False]["evaluation"]["one_call_overlap"]
+    trained = [logs["resolution", s, False]["evaluation"]["one_call_overlap"] for s in seeds]
+    scores = [Fraction(e["completion"]) + Fraction(e["refusal"]) for e in [base, *trained]]
+    require(len(set(scores[1:])) == 1, "Overlap resolution rewards differ by seed")
+    report.numbers.update(
+        OverlapBaseReward=pp(scores[0]),
+        OverlapTrainedReward=pp(scores[1]),
+        OverlapRewardLoss=pp(scores[0] - scores[1]),
+    )
     frozen = [d for (k, s, f), d in logs.items() if k != "base" and not f]
     report.numbers["LlmSteps"] = len(frozen[0]["curve"])
     report.numbers["LlmStates"] = logs[("base", 1, False)]["states"]

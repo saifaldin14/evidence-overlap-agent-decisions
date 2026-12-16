@@ -222,6 +222,23 @@ def solve(menu: Menu, task, probs, lam, tie="min"):
         for i, p in enumerate(probs):
             m *= p if w >> i & 1 else one - p
         mass.append(m)
+    return _solve_cells(menu, task, mass, lam, tie)
+
+
+def solve_joint(
+    menu: Menu, task: list[int], masses: list[Fraction], lam: Fraction, tie: str = "min"
+) -> tuple[Fraction, Fraction, Fraction, Fraction]:
+    """Evaluate a full-support joint prior, including dependence within parity blocks."""
+    if len(task) != 1 << menu.n or len(masses) != len(task):
+        raise ValueError("Expected one outcome and probability for every world")
+    if any(m <= 0 for m in masses) or sum(masses) != 1:
+        raise ValueError("World probabilities must be positive and sum to one")
+    return _solve_cells(menu, task, masses, lam, tie)
+
+
+def _solve_cells(menu, task, mass, lam, tie):
+    n = menu.n
+    one = type(mass[0])(1)
 
     @cache
     def status(seen, yes):
