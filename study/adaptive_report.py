@@ -3,9 +3,12 @@
 import json
 from collections import Counter
 from fractions import Fraction
+from math import fsum
 from statistics import fmean
 
-from frontier import RAW, records
+from agent_tasks import policy_rates, states
+from environments import Environment, build
+from frontier import RAW, records, require
 
 FOLDER = RAW / "adaptive"
 ORDER = ("one_call_overlap", "one_call_separate", "priced_adaptive", "priced_fixed_plan", "three_checks")
@@ -150,52 +153,105 @@ def designed(report):
     )
 
 
-def llm(report):
+def matched_runs(entries) -> dict:
     logs = {}
-    for path in sorted(FOLDER.glob("llm-*.json")):
-        d = json.loads(path.read_text())
-        logs[(d["kind"], d["seed"], d.get("shuffled", False))] = d
-    from environments import build
+    for d in entries:
+        key = d["kind"], d["seed"], d.get("shuffled", False)
+        require(key not in logs, f"Duplicate run: {key}")
+        logs[key] = d
+    expected = {
+        (kind, seed, shuffled)
+        for shuffled in (False, True)
+        for kind in ("base", "completion", "resolution")
+        for seed in ((1,) if kind == "base" else (1, 2, 3))
+    }
+    require(set(logs) == expected, f"Unmatched runs: {sorted(set(logs) ^ expected)}")
+    return logs
 
-    blind = {name: build(name).blind() for name in ORDER}
-    out, kinds = [], {}
+
+def action_rates(env: Environment, policy: list[dict]) -> tuple[float, float]:
+    """Use recorded action probabilities (already order-averaged in the follow-up)."""
+    table = {}
+    for row in policy:
+        used, seen, yes = frozenset(row["used"]), row["seen"], row["yes"]
+        key = env.name, used, seen, yes
+        probs = row["probs"]
+        require(key not in table and len(probs) == len(env.actions(used, seen)), f"Bad state: {key}")
+        require(all(0 <= p <= 1 for p in probs), f"Invalid action probabilities at {key}")
+        mass = fsum(probs)
+        require(abs(mass - 1) < 1e-6, f"Incorrect action mass at {key}")
+        table[key] = [p / mass for p in probs]
+    require(set(table) == {(env.name, *s) for s in states(env)}, f"Missing states: {env.name}")
+    return policy_rates(env, table)
+
+
+def policy_contrasts(logs, env: Environment, seeds: list[int], shuffled: bool) -> list:
+    contrasts = []
+    for seed in seeds:
+        rates = []
+        for kind in ("completion", "resolution"):
+            log = logs[kind, seed, shuffled]
+            entry = log["evaluation"][env.name]
+            p, r = action_rates(env, entry["policy"])
+            archived = log["final_stochastic"][env.name]
+            require(
+                all(abs(x - y) <= 2e-6 for x, y in zip((p, r), archived, strict=True)),
+                f"Archived rates differ: {env.name}, {kind}, seed {seed}, shuffled={shuffled}",
+            )
+            rates.append((Fraction(entry["completion"]), p, r))
+        (a, p, r), (b, q, s) = rates
+        contrasts.append((seed, a - b, p - q, p, r, q, s))
+    return contrasts
+
+
+def policy_rows(report, logs, seeds, blind):
+    def rate(value):
+        return f"{100 * float(value):.2f}".rstrip("0").rstrip(".")
+
+    out, paired = [], []
     for shuffled, prefix, order in ((False, "Llm", "fixed"), (True, "LlmRand", "random")):
-        seeds = sorted(s for k, s, f in logs if k == "completion" and f == shuffled)
-        if not seeds or ("base", 1, shuffled) not in logs:
-            continue
         base = logs[("base", 1, shuffled)]
         for name in ORDER:
             top, low = (Fraction(x) for x in base["predicted"][name])
             blind_top, _, blind_low = blind[name]
-            comp = [
-                Fraction(logs[("completion", s, shuffled)]["evaluation"][name]["completion"])
-                for s in seeds
-            ]
-            res = [
-                Fraction(logs[("resolution", s, shuffled)]["evaluation"][name]["completion"])
-                for s in seeds
-                if ("resolution", s, shuffled) in logs
-            ]
-            gap = fmean(float(c) for c in comp) - fmean(float(r) for r in res) if res else float("nan")
+            comp, res = (
+                [Fraction(logs[kind, s, shuffled]["evaluation"][name]["completion"]) for s in seeds]
+                for kind in ("completion", "resolution")
+            )
+            contrasts = policy_contrasts(logs, build(name), seeds, shuffled)
+            greedy_points = float(100 * sum(row[1] for row in contrasts) / len(contrasts))
+            sampled = fmean(row[2] for row in contrasts)
+            for seed, *values in contrasts:
+                paired.append([name, order, seed, *(f"{100 * float(x):.8f}" for x in values)])
             out.append(
                 [
                     LABELS[name],
                     order,
-                    pp(top),
-                    pp(low),
-                    pp(blind_top - blind_low),
-                    pp(Fraction(base["evaluation"][name]["completion"])),
-                    " / ".join(pp(c) for c in comp),
-                    " / ".join(pp(r) for r in res),
-                    pp(gap),
+                    rate(top),
+                    rate(low),
+                    rate(blind_top - blind_low),
+                    rate(Fraction(base["evaluation"][name]["completion"])),
+                    " / ".join(rate(c) for c in comp),
+                    " / ".join(rate(r) for r in res),
+                    f"{greedy_points:.2f}",
+                    f"{100 * sampled:.4f}",
                 ]
             )
             key = "".join(w.title() for w in name.split("_"))
-            report.numbers[f"{prefix}{key}Gap"] = pp(gap)
+            report.numbers[f"{prefix}{key}Gap"] = f"{greedy_points:.1f}"
+            report.numbers[f"{prefix}{key}GreedyGap"] = f"{greedy_points:.2f}"
+            report.numbers[f"{prefix}{key}SampledGap"] = f"{100 * sampled:.4f}"
             report.numbers[f"{prefix}{key}Optimal"] = sum(c == top for c in comp)
             report.numbers[f"{prefix}{key}ResolveOptimal"] = sum(r == low for r in res)
-        kinds[shuffled] = seeds
         report.numbers[f"{prefix}Seeds"] = len(seeds)
+    return out, paired
+
+
+def llm(report):
+    logs = matched_runs(json.loads(path.read_text()) for path in sorted(FOLDER.glob("llm-*.json")))
+    blind = {name: build(name).blind() for name in ORDER}
+    seeds = sorted(s for k, s, f in logs if k == "completion" and not f)
+    out, paired = policy_rows(report, logs, seeds, blind)
     diagnostics(report, logs)
     blind_hits(report, logs, blind)
     frozen = [d for (k, s, f), d in logs.items() if k != "base" and not f]
@@ -204,12 +260,17 @@ def llm(report):
     report.numbers["LlmSeconds"] = f"{fmean(c['seconds'] for d in frozen for c in d['curve']):.1f}"
     report.table(
         "llm",
-        "Interface & Order & Best & Resolve & No-branch gap & Untrained & Completion-trained & Resolution-trained & Gap",
-        "llrrrrllr",
+        "Interface & Order & Best & Resolve & Blind gap & Base & Completion-trained & Resolution-trained & Greedy & Sampled",
+        "llrrrrllrr",
         out,
     )
+    report.table(
+        "policygap",
+        "Interface & Order & Seed & Greedy gap & Sampled gap & P complete & R complete & P resolve & R resolve",
+        "llrrrrrrr",
+        paired,
+    )
     rows = []
-    seeds = kinds[False]
     for step in range(0, report.numbers["LlmSteps"], 4):
         row = [step]
         for kind in ("completion", "resolution"):
@@ -235,7 +296,6 @@ def branch_counts(policy: list[dict]) -> tuple[int, int]:
 def diagnostics(report, logs):
     """Whether trained policies reach their own reward optimum, branch on answers, and depart from uniform."""
     from adaptive import solve, solve_fixed
-    from environments import build
 
     best = {}
     for name in ORDER:
@@ -297,6 +357,7 @@ def blind_hits(report, logs, blind):
     hits = {"completion": 0, "resolution": 0}
     cells = {"completion": 0, "resolution": 0}
     moved = toward = away = unchanged_hits = 0
+    transitions = Counter()
     base = logs[("base", 1, False)]["evaluation"]
     for (kind, seed, shuffled), d in logs.items():
         if kind == "base" or shuffled:
@@ -310,6 +371,8 @@ def blind_hits(report, logs, blind):
             cells[kind] += 1
             b = base[name]
             bp, br = Fraction(b["completion"]), Fraction(b["refusal"])
+            before = bp == blind_top if kind == "completion" else bp + br == blind_value
+            transitions[before, at_optimum] += 1
             if (p, r) != (bp, br):
                 moved += 1
                 lam = 0 if kind == "completion" else 1
@@ -322,6 +385,14 @@ def blind_hits(report, logs, blind):
         report.numbers[f"Blind{kind.title()}Cells"] = cells[kind]
     report.numbers["BlindHits"] = sum(hits.values())
     report.numbers["BlindCells"] = sum(cells.values())
+    report.numbers.update(
+        BlindBoth=transitions[True, True],
+        BlindGained=transitions[False, True],
+        BlindLost=transitions[True, False],
+        BlindNeither=transitions[False, False],
+        BlindBaseHits=transitions[True, True] + transitions[True, False],
+        BlindChange=pp((transitions[False, True] - transitions[True, False]) / sum(cells.values())),
+    )
     report.numbers["BlindUnchanged"] = sum(cells.values()) - moved
     report.numbers["BlindUnchangedHits"] = unchanged_hits
     report.numbers["LlmMovedCells"] = moved

@@ -24,6 +24,21 @@ class Tests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "paired.csv"):
                 verify_tables(actual, expected)
 
+    def test_resolutions_can_rise_while_completions_fall(self):
+        from report import decision_counts
+
+        def trial(verdict):
+            return {"trials": [[verdict, 0 if verdict == "P" else None], ["D", None]]}
+
+        rows = [
+            {"variants": {"complete": trial(a), "resolve": trial(b)}}
+            for a, b in ("PD", "DR", "DR", "RR")
+        ]
+        counts = decision_counts(rows)
+        self.assertEqual((counts["ExtraResolved"], counts["FewerCompleted"]), (1, 1))
+        self.assertEqual((counts["PairPD"], counts["PairDR"], counts["PairDP"]), (1, 2, 0))
+        self.assertEqual((counts["DeferredA"], counts["DeferredB"]), (2, 1))
+
     def test_hindsight_is_not_a_policy(self):
         p = Problem((0.5, 0.5), (1, 2), ((1, 1), (2, 1)))
         self.assertAlmostEqual(hindsight(p, 1), 0.75)

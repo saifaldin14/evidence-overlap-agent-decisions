@@ -63,6 +63,48 @@ class AdaptiveTests(unittest.TestCase):
             solve(menu, task, prior, Fraction(1))[:3], (best, Fraction(7, 20), Fraction(63, 200))
         )
 
+    def test_near_tie_preserves_sampling_probabilities(self):
+        from adaptive_report import action_rates
+        from environments import build
+
+        env = build("one_call_overlap")
+        state = {"used": [], "seen": 0, "yes": 0}
+        probs = [0.5000002, 0.4999999]
+        p, r = action_rates(env, [{**state, "probs": probs}])
+        self.assertAlmostEqual(p, (0.36 * probs[0] + 0.04 * probs[1]) / sum(probs), places=12)
+        self.assertAlmostEqual(r, (0.06 * probs[0] + 0.54 * probs[1]) / sum(probs), places=12)
+        for invalid in ([-0.1, 1.1], [0.3, 0.4], [1.0]):
+            with self.assertRaises(ValueError):
+                action_rates(env, [{**state, "probs": invalid}])
+
+    def test_missing_reward_pair_is_an_error(self):
+        from adaptive_report import matched_runs
+
+        with self.assertRaisesRegex(ValueError, "resolution"):
+            matched_runs([{"kind": k, "seed": 1} for k in ("base", "completion")])
+
+    def test_equal_reward_does_not_hide_a_changed_completion_rate(self):
+        from types import SimpleNamespace
+        from adaptive_report import ORDER, blind_hits
+
+        base = {n: {"completion": "1/4", "refusal": "1/2"} for n in ORDER}
+        after = {**base, ORDER[0]: {"completion": "1/2", "refusal": "1/4"}}
+        logs = {
+            ("base", 1, False): {"evaluation": base},
+            ("resolution", 1, False): {"evaluation": after},
+            ("resolution", 2, False): {"evaluation": base},
+        }
+        report = SimpleNamespace(
+            numbers={"Llm" + n.title().replace("_", "") + "Gap": "0.0" for n in ORDER}
+        )
+        blind_hits(
+            report, logs, {n: (Fraction(1, 2), Fraction(3, 4), Fraction(1, 4)) for n in ORDER}
+        )
+        self.assertEqual(report.numbers["BlindBoth"], 2 * len(ORDER))
+        self.assertEqual(report.numbers["LlmMovedCells"], 1)
+        self.assertEqual(report.numbers["LlmMovedToward"], 0)
+        self.assertEqual(report.numbers["LlmMovedAway"], 0)
+
     def test_unchanged_is_not_necessarily_optimal(self):
         from types import SimpleNamespace
         from adaptive_report import ORDER, blind_hits

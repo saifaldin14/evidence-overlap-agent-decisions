@@ -1,10 +1,14 @@
 """Independent checks of the adaptive census, tabular agents and language-model logs."""
 
+import csv
 import json
+from collections import Counter
 from fractions import Fraction
+from itertools import product
+from pathlib import Path
 
 import agent_tasks as A
-from adaptive import Menu, classify, reduce
+from adaptive import Menu, classify, reduce, solve_fixed
 from environments import ENVIRONMENTS, build
 from frontier import RAW, records, require
 
@@ -95,6 +99,72 @@ def language_models():
     }
     require(("completion", False) in kinds and ("resolution", False) in kinds, "Frozen runs missing")
     print("Verified language-model policies and exact evaluations", count)
+
+
+def sampled_values(env, entry: dict) -> tuple[float, float]:
+    """Independent check: propagate mass over observation cells, not individual worlds."""
+    states = {(frozenset(s["used"]), s["seen"], s["yes"]): s["probs"] for s in entry["policy"]}
+    work = [(frozenset(), 0, 0, 1.0)]
+    totals = Counter()
+    while work:
+        used, seen, yes, mass = work.pop()
+        verdict = env.decision(seen, yes)
+        if (used, seen, yes) not in states:
+            totals[verdict] += mass
+            continue
+        probs = states[used, seen, yes]
+        for action, p in zip(env.actions(used, seen), probs, strict=True):
+            calls, mask = env.reveal(action)
+            new = [i for i in range(len(env.prior)) if (mask & ~seen) >> i & 1]
+            for bits in product((0, 1), repeat=len(new)):
+                answer, weight = yes, mass * p / sum(probs)
+                for i, bit in zip(new, bits):
+                    weight *= env.prior[i] if bit else 1 - env.prior[i]
+                    answer |= bit << i
+                work.append((used | calls, seen | mask, answer, weight))
+    require(abs(sum(totals.values()) - 1) < 1e-10, "Missing terminal probability")
+    return totals["P"], totals["R"]
+
+
+def check_contrasts(folder: Path) -> None:
+    with (folder / "metrics.csv").open() as f:
+        metrics = dict(list(csv.reader(f))[1:])
+    with (folder / "policygap.csv").open() as f:
+        rows = list(csv.reader(f))[1:]
+    indexed = {(name, order, int(seed)): values for name, order, seed, *values in rows}
+    require(len(indexed) == len(rows) == 6 * len(ENVIRONMENTS), "Incomplete seed contrasts")
+    transitions = Counter()
+    for name in ENVIRONMENTS:
+        env = build(name)
+        coverage, completion, _ = solve_fixed(env.menu, env.task, env.prior, Fraction(1))
+        for order, suffix in (("fixed", ""), ("random", "-shuffled")):
+            base = json.loads((FOLDER / f"llm-base-1{suffix}.json").read_text())["evaluation"][name]
+            greedy_sum, weighted_sum = Fraction(0), 0.0
+            for seed in range(1, 4):
+                rates = []
+                greedy = []
+                for kind, best in (("completion", completion), ("resolution", coverage)):
+                    path = FOLDER / f"llm-{kind}-{seed}{suffix}.json"
+                    entry = json.loads(path.read_text())["evaluation"][name]
+                    rates.extend(sampled_values(env, entry))
+                    greedy.append(Fraction(entry["completion"]))
+                    if order == "fixed":
+                        fields = ("completion", "refusal") if kind == "resolution" else ("completion",)
+                        hits = tuple(sum(Fraction(e[k]) for k in fields) == best for e in (base, entry))
+                        transitions[hits] += 1
+                expected = [greedy[0] - greedy[1], rates[0] - rates[2], *rates]
+                greedy_sum += expected[0]
+                weighted_sum += expected[1]
+                for shown, v in zip(indexed[name, order, seed], expected, strict=True):
+                    require(abs(float(shown) - 100 * v) < 1e-8, f"Policy gap: {name}, {order}, {seed}")
+            key = ("LlmRand" if suffix else "Llm") + name.title().replace("_", "")
+            points = float(100 * greedy_sum / 3)
+            require(metrics[key + "Gap"] == f"{points:.1f}", f"Rounded greedy gap: {key}")
+            require(metrics[key + "GreedyGap"] == f"{points:.2f}", key)
+            require(metrics[key + "SampledGap"] == f"{100 * weighted_sum / 3:.4f}", key)
+    for pair, label in zip(product((True, False), repeat=2), ("Both", "Lost", "Gained", "Neither")):
+        require(transitions[pair] == int(metrics["Blind" + label]), f"Attainment mismatch: {label}")
+    require(transitions[True, True] + transitions[True, False] == int(metrics["BlindBaseHits"]), "Base")
 
 
 def main():

@@ -2,6 +2,7 @@
 
 import argparse
 import csv
+from collections import Counter
 import json
 from itertools import product
 import math
@@ -139,15 +140,22 @@ def verify_values(output: Path):
             if r["source"] == name and r["condition"] == "overlap"
         ]
         diff = []
+        pairs = Counter()
         for r in cases:
             p = r["problem"]
             w = r["worlds"][0]
 
-            def valid(m):
-                observed = r["variants"][m]["q"] & w
-                return int(any(plan & observed == plan for plan in p["plans"]))
+            def verdict(m):
+                mask = r["variants"][m]["q"]
+                if any(plan & mask & w == plan for plan in p["plans"]):
+                    return "P"
+                if all(plan & mask & ~w for plan in p["plans"]):
+                    return "R"
+                return "D"
 
-            diff.append(valid("complete") - valid("resolve"))
+            a, b = verdict("complete"), verdict("resolve")
+            pairs[a + b] += 1
+            diff.append(int(a == "P") - int(b == "P"))
         wins, loss = diff.count(1), diff.count(-1)
         n = wins + loss
         prob = sum(math.comb(n, i) for i in range(n + 1) if abs(2 * i - n) >= abs(wins - loss)) / (2**n)
@@ -156,6 +164,15 @@ def verify_values(output: Path):
         samples = np.array(diff)[idx].sum(axis=1) * 100 / len(diff)
         lo, hi = np.percentile(samples, [1.25, 98.75])
         tag = name.title()
+        for a, b in product("PRD", repeat=2):
+            compare(tag + "Pair" + a + b, pairs[a + b])
+        for i, suffix in enumerate("AB"):
+            deferred = sum(n for pair, n in pairs.items() if pair[i] == "D")
+            compare(tag + "Deferred" + suffix, deferred)
+            compare(tag + "Resolved" + suffix, len(cases) - deferred)
+        compare(tag + "FewerCompleted", sum(diff))
+        compare(tag + "ExtraRefused", pairs["DR"] - pairs["RD"])
+        compare(tag + "ExtraResolved", pairs["DR"] + pairs["DP"] - pairs["PD"] - pairs["RD"])
         compare(tag + "Win", wins)
         compare(tag + "Loss", loss)
         compare(tag + "Low", f"{lo:.2f}")
@@ -221,6 +238,7 @@ def main(quick: bool = False) -> None:
         Report(built).save()
         check_planning(built)
         verify_values(built)
+        audit_adaptive.check_contrasts(built)
         verify_tables(built)
     if quick:
         print("Audited archived adaptive census and tabular results without rerunning them.")

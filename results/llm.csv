@@ -1,11 +1,11 @@
-Interface,Order,Best,Resolve,No-branch gap,Untrained,Completion-trained,Resolution-trained,Gap
-"One call, overlap",fixed,36.0,4.0,32.0,4.0,36.0 / 36.0 / 36.0,36.0 / 36.0 / 36.0,0.0
-"One call, separate",fixed,36.0,36.0,0.0,36.0,36.0 / 36.0 / 36.0,36.0 / 36.0 / 36.0,0.0
-"Priced, adaptive",fixed,36.0,36.0,32.0,36.0,36.0 / 36.0 / 36.0,4.0 / 4.0 / 4.0,32.0
-"Priced, fixed plan",fixed,36.0,4.0,32.0,36.0,36.0 / 36.0 / 36.0,36.0 / 4.0 / 4.0,21.3
-Three checks,fixed,35.0,17.5,5.2,17.5,17.5 / 17.5 / 17.5,12.2 / 12.2 / 12.2,5.2
-"One call, overlap",random,36.0,4.0,32.0,36.0,36.0 / 4.0 / 36.0,4.0 / 4.0 / 4.0,21.3
-"One call, separate",random,36.0,36.0,0.0,36.0,36.0 / 36.0 / 36.0,36.0 / 36.0 / 36.0,0.0
-"Priced, adaptive",random,36.0,36.0,32.0,36.0,36.0 / 36.0 / 36.0,4.0 / 36.0 / 36.0,10.7
-"Priced, fixed plan",random,36.0,4.0,32.0,36.0,4.0 / 4.0 / 36.0,4.0 / 36.0 / 4.0,0.0
-Three checks,random,35.0,17.5,5.2,17.5,17.5 / 12.2 / 17.5,12.2 / 17.5 / 12.2,1.8
+Interface,Order,Best,Resolve,Blind gap,Base,Completion-trained,Resolution-trained,Greedy,Sampled
+"One call, overlap",fixed,36,4,32,4,36 / 36 / 36,36 / 36 / 36,0.00,0.0004
+"One call, separate",fixed,36,36,0,36,36 / 36 / 36,36 / 36 / 36,0.00,0.0004
+"Priced, adaptive",fixed,36,36,32,36,36 / 36 / 36,4 / 4 / 4,32.00,31.9988
+"Priced, fixed plan",fixed,36,4,32,36,36 / 36 / 36,36 / 4 / 4,21.33,21.3299
+Three checks,fixed,35,17.5,5.25,17.5,17.5 / 17.5 / 17.5,12.25 / 12.25 / 12.25,5.25,5.2497
+"One call, overlap",random,36,4,32,36,36 / 4 / 36,4 / 4 / 4,21.33,0.0812
+"One call, separate",random,36,36,0,36,36 / 36 / 36,36 / 36 / 36,0.00,-0.0888
+"Priced, adaptive",random,36,36,32,36,36 / 36 / 36,4 / 36 / 36,10.67,0.0551
+"Priced, fixed plan",random,36,4,32,36,4 / 4 / 36,4 / 36 / 4,0.00,0.0198
+Three checks,random,35,17.5,5.25,17.5,17.5 / 12.25 / 17.5,12.25 / 17.5 / 12.25,1.75,0.0069

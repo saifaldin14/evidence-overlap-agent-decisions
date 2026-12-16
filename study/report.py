@@ -47,6 +47,26 @@ def goal(row, method, i=0):
     return int(row["variants"][method]["trials"][i][1] is not None)
 
 
+def decision_counts(rows: list[dict]) -> dict[str, int]:
+    """Pair verdicts on the original sampled world, excluding the stress twins."""
+    pairs = Counter()
+    for row in rows:
+        a, b = (row["variants"][m]["trials"][0][0] for m in ("complete", "resolve"))
+        require(a in ("P", "R", "D") and b in ("P", "R", "D"), "Invalid sampled verdict")
+        pairs[a + b] += 1
+    counts = {"Pair" + a + b: pairs[a + b] for a in "PRD" for b in "PRD"}
+    for i, suffix in enumerate("AB"):
+        for verdict, name in (("P", "Completed"), ("R", "Ref"), ("D", "Deferred")):
+            counts[name + suffix] = sum(n for pair, n in pairs.items() if pair[i] == verdict)
+        counts["Resolved" + suffix] = len(rows) - counts["Deferred" + suffix]
+    return {
+        **counts,
+        "ExtraResolved": counts["ResolvedB"] - counts["ResolvedA"],
+        "ExtraRefused": counts["RefB"] - counts["RefA"],
+        "FewerCompleted": counts["CompletedA"] - counts["CompletedB"],
+    }
+
+
 def verify_tables(actual: Path, expected: Path = ROOT.parent / "results") -> None:
     built = {p.name for p in actual.glob("*.csv")}
     published = {p.name for p in expected.glob("*.csv")}
@@ -98,6 +118,8 @@ class Report:
                 if cond == "separate":
                     continue
                 delta = [goal(r, "complete") - goal(r, "resolve") for r in a]
+                counts = decision_counts(a)
+                require(counts["FewerCompleted"] == sum(delta), "Verdict and effect counts differ")
                 wins, loss, p, low, hi = paired(delta)
                 twins = [goal(r, "complete", 1) - goal(r, "resolve", 1) for r in a]
                 gaps = [
@@ -130,8 +152,7 @@ class Report:
                     TwinExpected=pp(fmean(gaps)),
                     Benefits=sum(goal(r, "complete") for r in a),
                     Base=sum(goal(r, "resolve") for r in a),
-                    RefA=sum(r["variants"]["complete"]["trials"][0][0] == "R" for r in a),
-                    RefB=sum(r["variants"]["resolve"]["trials"][0][0] == "R" for r in a),
+                    **counts,
                 )
                 self.numbers.update({label + k: v for k, v in values.items()})
                 main.append(

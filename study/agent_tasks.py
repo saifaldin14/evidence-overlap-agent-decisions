@@ -96,7 +96,13 @@ def policy_from(table):
 
 
 def expected(env, table):
-    """Exact completion and refusal probabilities of the stochastic policy."""
+    """Preserve the six-decimal training log format."""
+    p, r = policy_rates(env, table)
+    return round(p, 6), round(r, 6)
+
+
+def policy_rates(env, table) -> tuple[float, float]:
+    """Integrate over worlds and action histories before rounding."""
 
     def walk(used, seen, yes, world):
         if env.decision(seen, yes) != "D":
@@ -117,7 +123,7 @@ def expected(env, table):
         res = walk(frozenset(), 0, 0, world)
         p += float(env.mass(world) * res.get("P", 0))
         r += float(env.mass(world) * res.get("R", 0))
-    return round(p, 6), round(r, 6)
+    return p, r
 
 
 def reward(kind, outcome):
