@@ -11,6 +11,7 @@ from adaptive import Menu, maximal_sets
 from environments import Environment, build
 from frontier import RAW, records, require
 from prefix import independent_example, shared_prefix, witness_gap
+import multi_action
 
 FOLDER = RAW / "adaptive"
 ORDER = ("one_call_overlap", "one_call_separate", "priced_adaptive", "priced_fixed_plan", "three_checks")
@@ -69,6 +70,7 @@ def prefix_census(report, rows: list[dict]) -> list[dict]:
 def census(report) -> list[dict]:
     rows = list(records(FOLDER / "census.jsonl"))
     classified = prefix_census(report, rows)
+    multi_action.report(report, rows, classified)
     out = []
     for family in ("unit", "priced"):
         sub = [r for r in rows if r["family"] == family]
@@ -296,11 +298,64 @@ def policy_rows(report, logs, seeds, blind):
     return out, paired
 
 
+def first_choices(policy: list[dict]) -> tuple[int, int]:
+    choices = [s["probs"] for s in policy if len(s["probs"]) > 1]
+    return sum(p.index(max(p)) == 0 for p in choices), len(choices)
+
+
+def position_control(report, logs, seeds) -> None:
+    """Post hoc fixed-order control, including off-path states with a real choice."""
+    positions, gaps = [], []
+    for name in ORDER:
+        env = build(name)
+        first = env.evaluate(lambda env, used, seen, yes, options: options[0])
+        best, least = env.predicted()
+        rates = {}
+        for kind in ("completion", "resolution"):
+            runs = [logs[kind, seed, False]["evaluation"][name] for seed in seeds]
+            outcomes = [(Fraction(e["completion"]), Fraction(e["refusal"])) for e in runs]
+            counts = [first_choices(e["policy"]) for e in runs]
+            rates[kind] = sum(p for p, _ in outcomes) / len(seeds)
+            positions.append(
+                [
+                    name,
+                    kind,
+                    str(first[0]),
+                    str(first[1]),
+                    sum(a for a, _ in counts),
+                    sum(b for _, b in counts),
+                    outcomes.count(first),
+                    len(seeds),
+                ]
+            )
+        c, r = rates["completion"], rates["resolution"]
+        parts = (best - least, c - best, least - r, c - r)
+        require(sum(parts[:3]) == parts[3], "Gap decomposition mismatch")
+        gaps.append([LABELS[name], *(f"{float(100 * v):.2f}" for v in parts)])
+    for kind in ("completion", "resolution"):
+        totals = [sum(row[i] for row in positions if row[1] == kind) for i in range(4, 8)]
+        for suffix, value in zip(("Hits", "Choices", "Matches", "Cells"), totals, strict=True):
+            report.numbers["First" + kind.title() + suffix] = value
+    report.table(
+        "position",
+        "Interface & Reward & First P & First R & First choices & Choices & Matches & Cells",
+        "llrrrrrr",
+        positions,
+    )
+    report.table(
+        "decomposition",
+        "Interface & Optimal & Completion term & Resolution term & Observed",
+        "lrrrr",
+        gaps,
+    )
+
+
 def llm(report):
     logs = matched_runs(json.loads(path.read_text()) for path in sorted(FOLDER.glob("llm-*.json")))
     blind = {name: build(name).blind() for name in ORDER}
     seeds = sorted(s for k, s, f in logs if k == "completion" and not f)
     out, paired = policy_rows(report, logs, seeds, blind)
+    position_control(report, logs, seeds)
     diagnostics(report, logs)
     blind_hits(report, logs, blind)
     base = logs["base", 1, False]["evaluation"]["one_call_overlap"]

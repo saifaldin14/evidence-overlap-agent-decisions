@@ -1,0 +1,6 @@
+Interface,Optimal,Completion term,Resolution term,Observed
+"One call, overlap",32.00,0.00,-32.00,0.00
+"One call, separate",0.00,0.00,0.00,0.00
+"Priced, adaptive",0.00,0.00,32.00,32.00
+"Priced, fixed plan",32.00,0.00,-10.67,21.33
+Three checks,17.50,-17.50,5.25,5.25

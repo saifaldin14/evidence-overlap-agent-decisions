@@ -14,6 +14,7 @@ from controls import pilot_counts
 from precision import conditional, power, minimum
 import adaptive_report
 import figures
+import redraw
 from diagnostics import threshold, panels, paired_live, sweep, trained_orders, twin_gap, lookahead
 
 METHODS = ("fixed", "random", "entropy", "uniform", "resolve", "complete")
@@ -394,6 +395,7 @@ class Report:
 
     def save(self):
         self.controlled()
+        redraw.report(self)
         self.transfer()
         self.live()
         classified = adaptive_report.census(self)

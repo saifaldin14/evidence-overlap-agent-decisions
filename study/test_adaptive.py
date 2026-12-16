@@ -44,6 +44,49 @@ def all_trees(menu, task, probs, used=0, seen=0, yes=0, left=None):
 
 
 class AdaptiveTests(unittest.TestCase):
+
+    def test_no_hidden_fact_with_three_actions(self):
+        from multi_action import action_witness
+        from prefix import pair_prefix
+        from adaptive import certificate, maximal_sets
+
+        menu = Menu(((1, 1), (2, 1), (4, 1)), 2, 3)
+        self.assertTrue(
+            all(
+                pair_prefix(menu, a, b) is not None
+                for a, b in itertools.combinations(maximal_sets(menu), 2)
+            )
+        )
+        actions, prior = action_witness(menu, Fraction(1))
+        self.assertEqual(len(actions), 8)
+        self.assertEqual(certificate({2, 3}), "D")
+        self.assertEqual(certificate({2}), "P")
+        self.assertEqual(certificate({1, 2}), "D")
+        self.assertEqual(certificate({0, 3}), "D")
+        _, best, high, _ = solve(menu, actions, prior, Fraction(1), tie="max")
+        self.assertGreater(best, high)
+
+    def test_fallback_only_cells_never_complete(self):
+        from multi_action import action_witness
+        from adaptive import plans
+
+        menu = Menu(tuple((1 << i, 1) for i in range(4)), 3, 4)
+        actions, _ = action_witness(menu, Fraction(1))
+        only_fallback = []
+        for _, seen, _ in plans(menu):
+            for yes in {w & seen for w in range(16)}:
+                labels = {v for w, v in enumerate(actions) if w & seen == yes}
+                if labels <= {2, 3}:
+                    only_fallback.append(labels)
+        self.assertTrue(only_fallback)
+        self.assertTrue(all(s == {2, 3} for s in only_fallback))
+
+    def test_position_baseline_excludes_forced_states_and_keeps_tie_rule(self):
+        from adaptive_report import first_choices
+
+        policy = [{"probs": p} for p in ([1.0], [0.4, 0.6], [0.5, 0.5], [0.7, 0.3])]
+        self.assertEqual(first_choices(policy), (2, 3))
+
     def test_shared_prefix_requires_both_maximal_continuations(self):
         from prefix import shared_prefix
 
@@ -244,7 +287,7 @@ class AdaptiveTests(unittest.TestCase):
         hub = build("priced_adaptive")
         self.assertEqual(hub.predicted(), (Fraction(9, 25), Fraction(9, 25)))
 
-    def test_no_unrevealed_fact_is_not_claimed(self):
+    def test_frozen_single_action_classifier_does_not_use_extra_actions(self):
         self.assertEqual(classify(Menu(((1, 1), (2, 1), (4, 1)), 2, 3))["status"], "open")
         self.assertIsNone(gadget(Menu(((1, 1), (2, 1), (4, 1)), 2, 3), 1))
 

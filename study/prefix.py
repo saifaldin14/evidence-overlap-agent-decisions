@@ -17,6 +17,11 @@ def two_sets(menu: Menu) -> tuple[int, int]:
 def shared_prefix(menu: Menu) -> tuple[int, ...] | None:
     """Return query indices; an empty prefix suffices for disjoint sets."""
     left, right = two_sets(menu)
+    return pair_prefix(menu, left, right)
+
+
+def pair_prefix(menu: Menu, left: int, right: int) -> tuple[int, ...] | None:
+    """A test for a particular pair, not an alignment criterion for larger families."""
     table = plans(menu)
     for prefix, mask, _ in table:
         if mask == left & right:

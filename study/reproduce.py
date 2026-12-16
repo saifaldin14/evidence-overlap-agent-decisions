@@ -20,6 +20,7 @@ from diagnostics import panel_choice
 from frontier import DESIGN, DATA, RAW, ROOT, answers, load, optimum, records, require, scores, sha
 from precision import minimum, power
 from report import Report, verify_tables
+import redraw
 
 
 def check_calendars():
@@ -139,7 +140,10 @@ def check_secondary(cases, labels, indices, tag, compare):
         changes = np.array([int(b in bucket) - int(a in bucket) for a, b in labels])
         wins, losses = int(sum(changes == 1)), int(sum(changes == -1))
         n = wins + losses
-        p = sum(math.comb(n, i) for i in range(n + 1) if abs(2 * i - n) >= abs(wins - losses)) / 2**n
+        p = (
+            sum(math.comb(n, i) for i in range(n + 1) if abs(2 * i - n) >= abs(wins - losses))
+            / 2**n
+        )
         lo, hi = np.percentile(changes[indices].mean(axis=1) * 100, [1.25, 98.75])
         key = tag + endpoint
         compare(key + "Wins", wins)
@@ -151,7 +155,41 @@ def check_secondary(cases, labels, indices, tag, compare):
         compare(key + "Expected", f"{100 * np.mean(expectations[endpoint]):.2f}")
 
 
+def verify_predictive_ranges(output: Path) -> None:
+    """Use the two threshold layers, independently of the report's world enumeration."""
+    distributions = [np.ones(1), np.ones(1)]
+    observed = [0, 0]
+    for row in redraw.tasks():
+        a, b = [row["variants"][m]["q"] for m in ("complete", "resolve")]
+        if a == b:
+            continue
+        probs = row["problem"]["probs"]
+        k = row["problem"]["plans"][0].bit_count()
+        u, v = (probs[mask.bit_length() - 1] for mask in (a & ~b, b & ~a))
+        layers = np.ones(1)
+        for i, p in enumerate(probs):
+            if (a & b) >> i & 1:
+                layers = np.convolve(layers, [1 - p, p])
+        x, z = u * (1 - v), v * (1 - u)
+        c, d = layers[k - 1], layers[k - 2]
+        for j, (loss, gain) in enumerate(((x*c + z*d, x*d + z*c), (z*c, x*c))):
+            distributions[j] = np.convolve(distributions[j], [loss, 1 - gain - loss, gain])
+        left, right = [(mask & row["worlds"][0]).bit_count() for mask in (a, b)]
+        observed[0] += (right != k - 1) - (left != k - 1)
+        observed[1] += (left >= k) - (right >= k)
+    with (output / "redraw.csv").open() as f:
+        for j, row in enumerate(csv.DictReader(f)):
+            pmf = distributions[j]
+            values = np.arange(len(pmf)) - len(pmf) // 2
+            tail = pmf[values <= observed[j] if j == 0 else values >= observed[j]].sum()
+            lo, hi = values[np.searchsorted(pmf.cumsum(), [0.025, 0.975])]
+            expected = (str(observed[j]), f"{pmf @ values:.3f}", str(lo), str(hi), f"{tail:.8f}")
+            require(tuple(row[k] for k in ("Observed", "Mean", "Low", "High", "Tail")) == expected,
+                    f"Predictive distribution differs: {row['Endpoint']}")
+
+
 def verify_values(output: Path):
+    verify_predictive_ranges(output)
     with (output / "metrics.csv").open() as f:
         values = {r["metric"]: r["estimate"] for r in csv.DictReader(f)}
 
@@ -239,6 +277,8 @@ def main(quick: bool = False) -> None:
         path = Path(folder)
         check.main(path)
         controlled.main(path)
+        redraw.main(path)
+        require(sha(path / "redraw.jsonl") == sha(RAW / "redraw.jsonl"), "Conditional redraw drift")
         transfer.main(path)
         matched.main(path)
         for fn in ("menus.jsonl", "truth_checks.json", "worlds.jsonl", "transfer.jsonl", "matched.jsonl"):

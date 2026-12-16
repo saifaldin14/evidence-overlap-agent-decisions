@@ -5,7 +5,7 @@ import json
 from collections import Counter
 from fractions import Fraction
 from functools import reduce as fold
-from itertools import product
+from itertools import combinations, product
 from operator import or_
 from pathlib import Path
 
@@ -24,6 +24,8 @@ def check_prefixes(folder: Path) -> None:
     by_id = {int(e["Index"]): e for e in entries}
     require(len(by_id) == len(entries), "Repeated two-set case")
     counts = Counter()
+    false_pairs = set()
+    strata = Counter()
     for i, r in enumerate(records(FOLDER / "census.jsonl")):
         queries = r["queries"]
         masks = {}
@@ -35,6 +37,19 @@ def check_prefixes(folder: Path) -> None:
             a for a in masks.values() if not any(a != b and a | b == b for b in masks.values())
         }
         status = r["status"]
+        pairs = [(a, b) for a, b in combinations(maximal, 2) if a & b]
+        if len(maximal) > 2 and pairs and status == "conflict":
+            if all(
+                any(
+                    masks[x & y] == a & b
+                    for x in masks
+                    if masks[x] == a
+                    for y in masks
+                    if masks[y] == b
+                )
+                for a, b in pairs
+            ):
+                false_pairs.add(i)
         if len(maximal) == 2:
             entry = by_id.pop(i)
             a, b = sorted(maximal)
@@ -54,7 +69,25 @@ def check_prefixes(folder: Path) -> None:
             else:
                 require(entry["Prefix"] == "none", f"Spurious prefix at {i}")
         counts[r["family"], status] += 1
+        if maximal == {0}:
+            group = "none"
+        elif len(maximal) == 1:
+            group = "one"
+        elif not pairs:
+            group = "disjoint"
+        else:
+            group = "two" if len(maximal) == 2 else "many"
+        strata[r["family"], group, status] += 1
     require(not by_id, "Extra two-set records")
+    with (folder / "pairwise.csv").open() as f:
+        require({int(r["Index"]) for r in csv.DictReader(f)} == false_pairs, "Pairwise check")
+    with (folder / "strata.csv").open() as f:
+        for row in csv.DictReader(f):
+            for label in ("Aligned", "Conflict", "Open"):
+                require(
+                    strata[row["Family"], row["Maxima"], label.lower()] == int(row[label]),
+                    f"Incorrect stratum: {row}",
+                )
     with (folder / "census.csv").open() as f:
         for row in csv.DictReader(f):
             for label in ("Aligned", "Conflict", "Open"):
@@ -173,7 +206,37 @@ def sampled_values(env, entry: dict) -> tuple[float, float]:
     return totals["P"], totals["R"]
 
 
+def check_positions(folder: Path) -> None:
+    """Check the first legal sequence by its final partition, independently of policy rollout."""
+    with (folder / "position.csv").open() as f:
+        rows = list(csv.DictReader(f))
+    for row in rows:
+        name, kind = row["Interface"], row["Reward"]
+        env = build(name)
+        used, mask = frozenset(), 0
+        while options := env.actions(used, mask):
+            chosen, seen = env.reveal(options[0])
+            used, mask = used | chosen, mask | seen
+        mass = Counter()
+        for w in range(len(env.task)):
+            mass[env.decision(mask, mask & w)] += env.mass(w)
+        pair = (str(mass["P"]), str(mass["R"]))
+        require(pair == (row["First P"], row["First R"]), f"First plan: {name}")
+        first = choices = matches = 0
+        for seed in range(1, 4):
+            entry = json.loads((FOLDER / f"llm-{kind}-{seed}.json").read_text())["evaluation"][name]
+            matches += pair == (entry["completion"], entry["refusal"])
+            for state in entry["policy"]:
+                p = state["probs"]
+                if len(p) > 1:
+                    choices += 1
+                    first += p[0] >= max(p[1:])
+        expected = tuple(int(row[k]) for k in ("First choices", "Choices", "Matches"))
+        require((first, choices, matches) == expected, f"Position baseline: {name} {kind}")
+
+
 def check_contrasts(folder: Path) -> None:
+    check_positions(folder)
     with (folder / "metrics.csv").open() as f:
         metrics = dict(list(csv.reader(f))[1:])
     with (folder / "policygap.csv").open() as f:

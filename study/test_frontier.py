@@ -24,6 +24,23 @@ class Tests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "paired.csv"):
                 verify_tables(actual, expected)
 
+    def test_conditional_law_keeps_both_policies_in_the_same_world(self):
+        from redraw import change_law
+
+        # Majority, with panels xy and yz. If x != z only one panel resolves.
+        row = {
+            "problem": {"plans": [3, 5, 6], "probs": [0.9, 0.4, 0.1]},
+            "variants": {"complete": {"q": 3}, "resolve": {"q": 6}},
+        }
+        coverage, loss = change_law(row)
+        for actual, expected in zip(coverage, (0.33, 0.18, 0.49), strict=True):
+            self.assertAlmostEqual(actual, expected)
+        for actual, expected in zip(loss, (0.004, 0.672, 0.324), strict=True):
+            self.assertAlmostEqual(actual, expected)
+        tied = {**row, "variants": {"complete": {"q": 3}, "resolve": {"q": 3}}}
+        for law in change_law(tied):
+            self.assertAlmostEqual(law[1], 1)
+
     def test_secondary_contrasts_use_resolution_minus_completion(self):
         from report import decision_effect
 

@@ -1,0 +1,11 @@
+Interface,Reward,First P,First R,First choices,Choices,Matches,Cells
+one_call_overlap,completion,9/25,3/50,3,3,3,3
+one_call_overlap,resolution,9/25,3/50,3,3,3,3
+one_call_separate,completion,9/25,3/50,3,3,3,3
+one_call_separate,resolution,9/25,3/50,3,3,3,3
+priced_adaptive,completion,9/25,3/50,9,9,3,3
+priced_adaptive,resolution,9/25,3/50,2,9,0,3
+priced_fixed_plan,completion,9/25,3/50,3,3,3,3
+priced_fixed_plan,resolution,9/25,3/50,1,3,1,3
+three_checks,completion,7/40,0,21,21,3,3
+three_checks,resolution,7/40,0,12,21,0,3

@@ -1,0 +1,3 @@
+Endpoint,Observed,Mean,Low,High,Tail,MCMean,MCLow,MCHigh,Hits
+Coverage,14,47.397,23,72,0.00411406,47.464,23,72,87
+Loss,42,28.794,16,42,0.02565897,28.772,16,42,534

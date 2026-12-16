@@ -1,8 +1,8 @@
 """Budgeted adaptive evidence acquisition: structure, exact optima and the conflict constructions.
 
 Facts are bits 0..n-1. A query is a (mask, cost) pair; facts covered by no query are never revealed.
-A plan is an affordable set of queries. Tasks are truth tables with one action: a certificate exists
-when every completion of the observed facts, including the unrevealed ones, has the same value.
+A plan is an affordable set of queries. Each truth-table entry is zero for impossibility or the
+positive identifier of the sole valid action in that world. The frozen witnesses use only 0 and 1.
 """
 
 from dataclasses import dataclass
@@ -207,6 +207,15 @@ def gadget(menu: Menu, lam, eps=Fraction(1, 10**6)) -> tuple[list[int], list] | 
     return task, probs
 
 
+def certificate(labels: set[int]) -> str:
+    """A cell must identify the same valid action everywhere, or rule out all actions."""
+    if not labels:
+        raise ValueError("Empty observation cell")
+    if labels == {0}:
+        return "R"
+    return "P" if len(labels) == 1 else "D"
+
+
 def solve(menu: Menu, task, probs, lam, tie="min"):
     """Exact optima over deterministic adaptive trees.
 
@@ -243,7 +252,7 @@ def _solve_cells(menu, task, mass, lam, tie):
     @cache
     def status(seen, yes):
         vals = {task[w] for w in range(1 << n) if w & seen == yes}
-        return "P" if vals == {1} else "R" if vals == {0} else "D"
+        return certificate(vals)
 
     @cache
     def cell(seen, yes):
@@ -301,8 +310,13 @@ def solve_fixed(menu: Menu, task, probs, lam, tie="min"):
         cells = {}
         for w in range(1 << menu.n):
             cells.setdefault(w & seen, []).append(w)
-        pos = sum(sum(mass[w] for w in ws) for ws in cells.values() if {task[w] for w in ws} == {1})
-        neg = sum(sum(mass[w] for w in ws) for ws in cells.values() if {task[w] for w in ws} == {0})
+        pos = neg = 0
+        for ws in cells.values():
+            verdict = certificate({task[w] for w in ws})
+            if verdict == "P":
+                pos += sum(mass[w] for w in ws)
+            elif verdict == "R":
+                neg += sum(mass[w] for w in ws)
         scores.append((pos + lam * neg, pos))
     best = max(s for s, _ in scores)
     tol = 0 if isinstance(best, Fraction) else 1e-12

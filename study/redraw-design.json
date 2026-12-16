@@ -1,0 +1,11 @@
+{
+  "status": "Exploratory conditional replication. Fixed locally after inspecting the original outcomes and their predictive distribution, before generating any redraws. No public preregistration.",
+  "worlds_sha256": "1c0f4dcc9cb761006ee6d7f9ce3ea417494ab30a4966b5574fdacf8766521481",
+  "population": "All 1024 threshold overlap rows in ascending index order. Keep the fact probabilities, thresholds, menus and both original panel choices, including ties. Exclude stress twins.",
+  "seed": 20261216,
+  "generator": "NumPy Generator(PCG64), int16 uniform integers 0 through 19, C-order (replicate, task, coordinate). Generate six slots per task, ignore padding, pass if draw < 20 times the original marginal. Both policies see the same world.",
+  "replicates": 20000,
+  "batch": 100,
+  "endpoints": "For each replicate record completions and refusals by policy. Report resolution minus completion for decision coverage, completion minus resolution for completions, in counts per 1024 tasks. Retain all replicates, no stopping or seed selection.",
+  "comparisons": "Convolve per-task probabilities of changes -1, 0 and +1 by enumerating worlds. Compare means, central 95% discrete predictive ranges and inclusive tails at the original sample (lower for coverage, upper for completion loss). These are model diagnostics, not additional primary significance tests or estimates from new tasks."
+}

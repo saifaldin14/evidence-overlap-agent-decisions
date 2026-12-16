@@ -1,0 +1,11 @@
+Family,Maxima,Total,Aligned,Conflict,Open
+unit,none,0,0,0,0
+unit,one,315,315,0,0
+unit,disjoint,36,36,0,0
+unit,two,30,0,30,0
+unit,many,117,0,117,0
+priced,none,138,138,0,0
+priced,one,1985,1985,0,0
+priced,disjoint,160,160,0,0
+priced,two,343,36,307,0
+priced,many,85,0,85,0
